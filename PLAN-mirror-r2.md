@@ -127,6 +127,7 @@ Archivo: `DbrLauncher-android/.../game/dbr/DbrSync.kt` y `DbrPatch.kt`.
 
 ## Bitácora
 
+- 2026-11-30: rama `feat/mirror-r2` borrada (local y `origin`), ya estaba mergeada en `main`.
 - 2026-11-09: Fase E hecha. PC: merge a `main` (fee7448), v1.0.37 (521ec71), release CI OK con exe, AppImage y deb. Android: tag `android-v30`, release CI OK (`DbrLauncherMobile-arm64.apk`), version.json -> build 30. `wrangler logout` hecho (para desplegar el Worker otra vez: `wrangler login`).
 - 2026-11-09: firma cambiada de Ed25519 a ECDSA P-256 / SHA-256: Android solo verifica Ed25519 desde la API 33 y el launcher móvil soporta la 26. Clave nueva en el secret `MANIFEST_SIGN_KEY` y en `C:/Users/Junior/.dbr-secrets/manifest-sign.pem` (la Ed25519 se borró). Pública: `MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE5vX89swMxkQvjBpfg4r4jgll/+L1KeEGCVs2qXVH/QBcGCYXdlpmiJ1sqqrQ3T+/uVgXvXq0EjHGi/W0F3mr2A==`. Assets 132082e, PC en `feat/mirror-r2`.
 - 2026-11-09: Fase D hecha en `android-zalith` (2d5ea4c, f53abf2): `DbrMirror.kt` (bases, firma, manifest desde R2), tope por host en `DbrHttp`, fuentes R2 > release > raw y espera única ante 403/429 en `DbrSync`, strings `dbr_error_blocked` y `dbr_sync_blocked` (en/es/pt). `DbrMirrorTest` 4/4 con firma real de la Action; `DbrPatchTest` OK; `assembleDebug` OK.
