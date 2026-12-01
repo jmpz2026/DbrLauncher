@@ -5,7 +5,9 @@ import { pingServer } from './ping'
 
 
 export function registerStatus(): void {
-  ipcMain.handle('status:ping', (): Promise<ServerStatus> =>
-    pingServer(CONFIG.serverHost, CONFIG.serverPort)
-  )
+  // Primero el dominio; si no responde, la IP de respaldo.
+  ipcMain.handle('status:ping', async (): Promise<ServerStatus> => {
+    const s = await pingServer(CONFIG.serverHost, CONFIG.serverPort)
+    return s.online ? s : pingServer(CONFIG.serverFallbackHost, CONFIG.serverPort)
+  })
 }
