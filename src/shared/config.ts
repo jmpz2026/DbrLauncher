@@ -5,7 +5,7 @@ export const CONFIG = {
 
   // Servidor de Minecraft (para el ping de estado)
   serverHost: 'dragonblock.online',
-  serverPort: 25575,
+  serverPort: 25566,
 
   // Versiones
   minecraft: '1.7.10',

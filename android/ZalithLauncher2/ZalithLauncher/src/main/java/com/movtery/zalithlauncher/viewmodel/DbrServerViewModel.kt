@@ -19,13 +19,12 @@ class DbrServerViewModel : ViewModel() {
     /**
      * Servidor DBR. Se prueban varias direcciones en orden:
      * 1) dominio sin puerto (usa SRV/puerto por defecto, como conecta el juego)
-     * 2) dominio:25575  3) IP:25575  4) IP sin puerto
+     * 2) dominio:25566  3) IP de respaldo:25566 (por si falla el DNS)
      */
     private val addresses = listOf(
         "dragonblock.online",
-        "dragonblock.online:25575",
-        "163.227.179.245:25575",
-        "163.227.179.245"
+        "dragonblock.online:25566",
+        "23.230.3.45:25566"
     )
 
     sealed interface State {
