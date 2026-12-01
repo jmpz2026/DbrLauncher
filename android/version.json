@@ -1,8 +1,8 @@
 {
-  "build": 31,
-  "versionName": "DbrLauncher Mobile android-v31",
-  "apkUrl": "https://github.com/jmpz2026/DbrLauncher/releases/download/android-v31/DbrLauncherMobile-arm64.apk",
-  "sha256": "a3387e8463fae88ac9b65a9f0de8f205bf017cc96f753e097686283cff265375",
+  "build": 32,
+  "versionName": "DbrLauncher Mobile android-v32",
+  "apkUrl": "https://github.com/jmpz2026/DbrLauncher/releases/download/android-v32/DbrLauncherMobile-arm64.apk",
+  "sha256": "0e44188665c5dbc7d240fee51aa5c4da4c28743e8d34e2ad36980e1994de1492",
   "mandatory": true,
-  "changelog": "Build 31"
+  "changelog": "Build 32"
 }
