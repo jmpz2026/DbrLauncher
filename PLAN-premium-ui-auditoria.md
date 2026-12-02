@@ -49,7 +49,7 @@ Files: `src/renderer/src/screens/Login.tsx`, `store.ts`, `screens/Home.tsx`, `sc
 3. **Optional music:**
    - Setting `musica: { activa: false, volumen: 0.3 }`, with a toggle and slider in Settings.
    - A single `<audio loop>` in `App.tsx`. It pauses while the game is running (`launch` status) and when the window is minimized.
-   - Track: generate it with the `mc-musica` skill (Stable Audio, ACRCloud check, credit in COPYRIGHT). Do **not** use the portable's `cancion.mp3`.
+   - Track: generate it with the `comun-musica` skill (Stable Audio, ACRCloud check, credit in COPYRIGHT). Do **not** use the portable's `cancion.mp3`.
 
 ## Phase 3 — UI polish (no redesign)
 
@@ -142,7 +142,7 @@ Target the patterns that look AI-made, in priority order:
 
 - **Plan copy:** `DbrLauncher/PLAN-premium-ui-auditoria.md`, with a dated log ("bitácora").
 - **Pointer:** a line in `DbrLauncher/CLAUDE.md`.
-- **Branch:** `feat/premium-live`. Commits in Spanish, with no AI attribution (skill `dbr-git`).
+- **Branch:** `feat/premium-live`. Commits in Spanish, with no AI attribution (skill `comun-git`).
 
 ## Bitácora
 

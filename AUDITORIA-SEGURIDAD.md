@@ -4,7 +4,7 @@ Fecha: 2026-11-05 · Commit: `2d8bc5f` (`origin/main`; **el PC está 2 commits a
 tiene `build/icon.ico` y `build/icon.png` borrados sin commitear: auditado lo de GitHub) · Alcance:
 proceso principal de Electron (ventana, IPC, sync del modpack, parches, updater, Java, FUSE, login),
 `preload`. **No** incluye el launcher de Android (`android/ZalithLauncher2`, worktree `DbrLauncher-android`).
-Herramientas: revisión manual (skill `dbr-seguridad`, `references/launcher.md`)
+Herramientas: revisión manual (skill `comun-seguridad`, `references/launcher.md`)
 
 ## Resumen
 
@@ -33,7 +33,7 @@ Camino:     alguien obtiene acceso de escritura a `jmpz2026/DbrLauncher` (token 
 Impacto:    ejecución de código en el PC de todos los jugadores en su próxima apertura (INV-G8). Hoy la
             única barrera es la seguridad de la cuenta de GitHub.
 Arreglo:    (1) 2FA obligatoria en la cuenta y tokens de despliegue de alcance mínimo (ya en
-            `dbr-seguridad/references/launcher.md`); (2) firmar el manifiesto con una clave ed25519 que no
+            `comun-seguridad/references/launcher.md`); (2) firmar el manifiesto con una clave ed25519 que no
             vive en GitHub y verificar la firma en `fetchManifest` con la clave pública embebida;
             (3) firma de código en Windows y `verifyUpdateCodeSignature` / `publisherName` para el updater.
 Confianza:  Confirmado (diseño; no es un bug puntual)
