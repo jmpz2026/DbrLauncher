@@ -446,8 +446,8 @@
     },
     {
       "path": "mods/DbrServerPack-6.3.0.jar",
-      "sha1": "d2e38a3b1512c6b3a9a3faeeba7a25a989d75834",
-      "size": 62445802,
+      "sha1": "4ab793236cef118d250fdac50ae4f2fbdba5e103",
+      "size": 65524876,
       "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/mods/DbrServerPack-6.3.0.jar"
     },
     {
@@ -506,8 +506,8 @@
     },
     {
       "path": "mods/npcdbc-6.2.0.jar",
-      "sha1": "4aad8b4ff794fc7774771d22e899875cdd646354",
-      "size": 4396600,
+      "sha1": "55ea70f9d1d3f48e1fedef08a5ac326a3a96556e",
+      "size": 4396499,
       "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/mods/npcdbc-6.2.0.jar"
     },
     {
