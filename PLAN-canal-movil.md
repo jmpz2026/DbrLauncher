@@ -98,7 +98,7 @@ explotable**.
 ## L. Mando en PC (Windows/Linux) y Android
 Referencia: Controlify (1.19.4+, SDL3); para 1.7.10 no existe nada equivalente.
 - **Módulo `dbr.machitos.core.mando` en DbrCore**, con el mismo comportamiento en las tres plataformas.
-  - Backend PC: **Jamepad 2.x** (fork libgdx, SDL2, Java 8, natives Windows/Linux, conexión en caliente, vibración, giroscopio vía sensores de SDL2). Natives extraídas a la carpeta del juego al iniciar. Licencias: Apache 2.0 + zlib en `CREDITOS.txt` (skill dbr-licencias).
+  - Backend PC: **Jamepad 2.x** (fork libgdx, SDL2, Java 8, natives Windows/Linux, conexión en caliente, vibración, giroscopio vía sensores de SDL2). Natives extraídas a la carpeta del juego al iniciar. Licencias: Apache 2.0 + zlib en `CREDITOS.txt` (skill comun-licencias).
   - Backend Android: el launcher manda el estado crudo (botones, ejes, tipo de mando) por el canal (`MANDO_ESTADO`, juego ← launcher) y la vibración vuelve por el canal. El remapeo de ZL2 (`ui/control/gamepad/*`) queda solo para juegos sin DbrCore (sin `HOLA` del juego).
 - Entrada mixta con cambio automático: los iconos siguen al último dispositivo usado; en Android, con el mando se esconden los controles táctiles (queda el botón de menú) y vuelven al tocar la pantalla.
 - Funciones:
@@ -108,7 +108,7 @@ Referencia: Controlify (1.19.4+, SDL3); para 1.7.10 no existe nada equivalente.
   - Guía de botones contextual en pantalla.
   - Combate estilo Sparking Zero: RT golpear, LT guardia, A saltar/subir, B dash, X ki básico, Y mantener para cargar, LB + botón frontal = técnicas 1-4, RB radial, clic izquierdo volar, clic derecho lock-on. La cruceta izq/der cambia el slot de la hotbar. Transformar con combinación. Subir/bajar volando. Todo manda las mismas teclas que el teclado (el servidor valida igual que hoy).
   - Vibración del mando (mismo catálogo y topes del bloque E), giroscopio del mando y flick stick.
-- Iconos según el mando detectado (Xbox / PlayStation / Switch / genérico), en pixel art propio sin logos de marca: atlas nuevo con mc-pixel-art.
+- Iconos según el mando detectado (Xbox / PlayStation / Switch / genérico), en pixel art propio sin logos de marca: atlas nuevo con comun-pixel-art.
 - Ajustes en una pantalla `core.ui` dentro del juego (desde Opciones y desde el radial): perfiles por mando, remapeo, zonas muertas, sensibilidad, giroscopio, flick stick, vibración y prueba de botones en vivo.
 - Defaults tipo consola: encendidos navegación, guía, vibración y ayuda de foco en menús; apagados giroscopio y flick stick; zona muerta 10%, sensibilidad media, Y sin invertir.
 - Launcher PC (Electron, rama `main` del repo DbrLauncher): navegación básica con la Gamepad API (moverse entre botones, A = Jugar, iconos del mando). Steam Deck: sin perfil especial, se trata como Linux genérico.
@@ -556,7 +556,7 @@ Modelo a copiar: `core.combate.GuardiaVida` (DbrCore) + `corelib.combate.Guardia
 3. **Backend PC (Jamepad 2.x)**:
    - Va shadeado en DbrCore. Natives a `.minecraft/natives/dbr` al iniciar, solo si no es Android (`Plataforma`).
    - Vibración del mando.
-   - Licencias Apache 2.0 + zlib en `CREDITOS.txt` (skill dbr-licencias).
+   - Licencias Apache 2.0 + zlib en `CREDITOS.txt` (skill comun-licencias).
 4. **Navegación**:
    - `GuiContainer`: el cursor salta de slot en slot.
    - `UiScreen`: anillo de foco. Se registran los rects de `hit()` en cada fotograma (`UiScreen.java:1337`).
@@ -567,7 +567,7 @@ Modelo a copiar: `core.combate.GuardiaVida` (DbrCore) + `corelib.combate.Guardia
    - 3 páginas de 8 casillas editables, que se cambian con los gatillos.
    - Por defecto: técnicas 5-8, F5, lista de jugadores, ocultar HUD, ajustes del mando.
 7. **Iconos y ajustes**:
-   - Atlas de glifos Xbox/PS/Switch/genérico con mc-pixel-art, sin logos.
+   - Atlas de glifos Xbox/PS/Switch/genérico con comun-pixel-art, sin logos.
    - Pantalla `core.ui` de ajustes: lista por acción + dibujo del mando, perfiles, sticks, gatillos, vibración, prueba en vivo y restaurar valores.
    - Entradas: botón "Mando" en Opciones > Controles, pestaña en el menú en partida Dbr y aviso al conectar un modelo nuevo.
 
@@ -720,7 +720,7 @@ El usuario probó el mando en PC con el pack `ecf3c800`, copiado a mano. Las té
 2. `sync-lang.py --check` y `check-scroll.py`.
 3. dbr-test `--pasos mando-` en es_ES/en_US/pt_BR, con crítica de capturas por subagente: pestaña Botones con la fila "doble toque" y pestaña Íconos con la opción de guía.
 4. Pack `./gradlew build`.
-5. Commit + push de DbrServerPack (regla dbr-git, comprobar que no hay atribución).
+5. Commit + push de DbrServerPack (regla comun-git, comprobar que no hay atribución).
 6. Despliegue en TESTEO y DBR-ASSETS experimental. Mientras R2 siga sin actualizarse por el incidente de GitHub, también copia directa a `%APPDATA%/dbr-launcher/game/mods`.
 7. Prueba del usuario con Xbox en PC:
    - turbo y vuelo a velocidad normal;
@@ -877,7 +877,7 @@ caps) se copia leyendo `Protocolo.kt`, `CanalMovil.kt`, `glfw_shim.c` y las clas
 ### Método
 - Un subagente por repo (3, en paralelo) lee el código y escribe los docs de su repo; vuelve con la lista
   de archivos y cualquier diferencia entre código y plan. Yo reviso los diffs.
-- Commits por repo con la skill `dbr-git` (Conventional Commits en español, `docs(...)`), sin push hasta
+- Commits por repo con la skill `comun-git` (Conventional Commits en español, `docs(...)`), sin push hasta
   el OK del usuario.
 - Bitácora de `PLAN-canal-movil.md`: plan del paso 9 + línea al cerrar cada subpaso.
 
@@ -944,7 +944,7 @@ Hallazgo: el tag `android-v30` ya existe (2026-11-09, fix de sync). El release u
 ### Parte 3–5: servidor + modpack (inventario y despliegue)
 1. Inventario solo lectura: listar `mods/`, `plugins/`, `config/` de producción por SFTP vs TESTEO/local. Salida: tabla agregar / reemplazar / claves nuevas / retirar. ProtocolLib presente o no. OK del usuario.
 2. Build: DbrServerPack 5.9.0 (`gradlew build`), DbrCorePlugin y los 7 plugins de la auditoría (`mvn package`); dbr-test quick + medium.
-3. DBR-ASSETS: jars nuevos en Full, `lite/`, `experimental/`; quitar los viejos por nombre; `config/dbrcore/vibracion.json` en las 3; `actualizar.bat`; commit (skill `dbr-git`), sin push aún.
+3. DBR-ASSETS: jars nuevos en Full, `lite/`, `experimental/`; quitar los viejos por nombre; `config/dbrcore/vibracion.json` en las 3; `actualizar.bat`; commit (skill `comun-git`), sin push aún.
 4. Usuario apaga el servidor por panel. Respaldo `.bak` por archivo vía SFTP. Subir jars y configs (claves nuevas). DbrAntiCommand jar a `.jar.bak-…-absorbido`.
 5. Push DBR-ASSETS; esperar Action; verificar `m/manifest*.json` + `.sig` del Worker y sha1 de jars nuevos.
 6. Usuario enciende. Revisar log de arranque (migración, `corelib.comandos`, sin errores). Falla: rollback.

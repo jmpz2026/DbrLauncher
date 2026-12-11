@@ -1,6 +1,6 @@
 # Modelo de seguridad — DbrLauncher-android
 
-Hereda: `dbr-seguridad/references/modelo-amenazas.md` (INV-G1..G9).
+Hereda: `comun-seguridad/references/modelo-amenazas.md` (INV-G1..G9).
 Última revisión: 2026-11-05
 
 ## Qué hace y qué protege

@@ -1,7 +1,7 @@
 # Auditoría de seguridad — DbrLauncher-android
 
 Fecha: 2026-11-05 · Commit: `71533d5` (rama `android-zalith`. El worktree del PC está en `c7619b9`, **2 commits por detrás** de GitHub, y tiene cambios sin commitear en `PLAN-descargas-robustas.md` y `android/version.json` (este último también cambió en GitHub: al hacer `pull` va a chocar). Se auditó `origin/android-zalith` y en el PC solo se añadieron estos dos archivos. Además el worktree está marcado como `prunable` porque su ruta se guardó con formato de Windows) · Alcance: el código propio de DBR sobre ZalithLauncher2 (`game/dbr/`, 1,4 k líneas: sincronización del modpack, auto-actualización del APK, informe de errores), el manifiesto de Android, la configuración de red y la firma del APK en CI. El código de ZalithLauncher2 se tomó como upstream y no se revisó línea a línea.
-Herramientas: revisión manual (skill `dbr-seguridad`)
+Herramientas: revisión manual (skill `comun-seguridad`)
 
 ## Resumen
 

@@ -166,7 +166,7 @@ DbrServerPack 5.3.0 → baja ~3 MB; cortar red a mitad del jar → reanuda; Canc
    vuelve a la home; Jugar otra vez → sigue desde el `.part`; modo avión a mitad → reintenta y reanuda.
 4. Con el parche publicado: forzar instancia con DbrServerPack 5.3.0 → el sync baja ~2 MB y
    el jar resultante pasa el sha1.
-5. Commit en `android-zalith` y en `assets` solo cuando lo pida el usuario (reglas dbr-git).
+5. Commit en `android-zalith` y en `assets` solo cuando lo pida el usuario (reglas comun-git).
 
 ## Bitácora
 - 2026-11-02: diagnóstico (1/4 = jar de 47 MB sin progreso) y plan aprobado.
