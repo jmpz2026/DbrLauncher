@@ -445,10 +445,10 @@
       "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/experimental/mods/DbrFrutas.jar"
     },
     {
-      "path": "mods/DbrServerPack-6.8.0.jar",
-      "sha1": "3203e07851e0b13e01a313e6ea7d941e00965512",
-      "size": 66537096,
-      "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/experimental/mods/DbrServerPack-6.8.0.jar"
+      "path": "mods/DbrServerPack-6.9.0.jar",
+      "sha1": "7a721990fe1abf11fe308a90463da4a3034bfe4f",
+      "size": 66537103,
+      "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/experimental/mods/DbrServerPack-6.9.0.jar"
     },
     {
       "path": "mods/dbsparking-1.0.jar",
