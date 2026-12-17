@@ -1,6 +1,6 @@
 # DbrLauncher
 
-Sin plan activo.
+Plan activo: [PLAN-login-interactivo.md](PLAN-login-interactivo.md) — respaldo interactivo del login premium cuando el device code da `interaction_required`.
 
 Planes anteriores:
 - [PLAN-mirror-r2.md](PLAN-mirror-r2.md) — mirror Cloudflare R2, firma de manifests y espera ante 403/429 de GitHub (cerrado, rama `feat/mirror-r2` mergeada y borrada).

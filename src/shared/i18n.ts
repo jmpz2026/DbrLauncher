@@ -390,6 +390,11 @@ const T = {
   'err.ms_cancelado': { es: 'Autorización cancelada en Microsoft.', en: 'Authorization cancelled on Microsoft.', pt: 'Autorização cancelada na Microsoft.' },
   'err.ms_expiro': { es: 'El código expiró. Intenta de nuevo.', en: 'The code expired. Try again.', pt: 'O código expirou. Tente de novo.' },
   'err.ms_error': { es: 'Error de Microsoft: {detalle}', en: 'Microsoft error: {detalle}', pt: 'Erro da Microsoft: {detalle}' },
+  'err.ms_ventana_cerrada': {
+    es: 'Se cerró la ventana de Microsoft antes de terminar. Intenta de nuevo.',
+    en: 'The Microsoft window was closed before finishing. Try again.',
+    pt: 'A janela da Microsoft foi fechada antes de terminar. Tente de novo.'
+  },
   'err.ms_sesion': {
     es: 'La sesión de Microsoft expiró. Vuelve a iniciar sesión.',
     en: 'The Microsoft session expired. Log in again.',

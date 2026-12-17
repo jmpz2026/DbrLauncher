@@ -22,9 +22,11 @@ export interface DeviceCode {
  * Tipo de fallo, para decidir qué hacer con la sesión guardada:
  * - expired: Microsoft ya no acepta el refresh token → hay que volver a entrar.
  * - network: no hubo respuesta útil (sin red, timeout, 5xx) → conservar la sesión y reintentar.
+ * - interaction: Microsoft aceptó el login pero exige un paso que el device code flow no puede
+ *   mostrar (2FA, verificación, permiso parental...) → reintentar con el login en ventana.
  * - other: cualquier otro error.
  */
-export type AuthErrorKind = 'expired' | 'network' | 'other'
+export type AuthErrorKind = 'expired' | 'network' | 'interaction' | 'other'
 
 export class AuthError extends Error {
   constructor(
@@ -38,6 +40,13 @@ export class AuthError extends Error {
 
 // Códigos OAuth que significan "el refresh token ya no sirve".
 const EXPIRED_CODES = new Set(['invalid_grant', 'interaction_required', 'consent_required', 'bad_verification_code'])
+
+// Códigos con los que login.live.com rechaza el canje del device code de una cuenta que necesita
+// interacción ("The user could not be authenticated or user interaction is required").
+const INTERACTION_CODES = new Set(['invalid_grant', 'interaction_required', 'consent_required'])
+
+/** Redirect del authorization code flow interactivo (el que usan los launchers de escritorio). */
+export const LIVE_DESKTOP_REDIRECT = 'https://login.live.com/oauth20_desktop.srf'
 
 /** Clasifica una respuesta de error del token endpoint. */
 function kindOf(res: HttpResponse, error: unknown): AuthErrorKind {
@@ -130,15 +139,52 @@ export async function pollForToken(p: AuthProvider, dc: DeviceCode, signal?: Abo
         throw new AuthError(tr('err.ms_cancelado'), 'other')
       case 'expired_token':
         throw new AuthError(tr('err.ms_expiro'), 'other')
-      default:
+      default: {
         if (res.status >= 500) continue
+        const detalle = String(data.error_description ?? data.error ?? res.status)
+        console.warn(`[auth] device code rechazado: HTTP ${res.status} ${String(data.error)} - ${detalle}`)
         throw new AuthError(
-          tr('err.ms_error', { detalle: String(data.error_description ?? data.error ?? res.status) }),
-          'other'
+          tr('err.ms_error', { detalle }),
+          INTERACTION_CODES.has(String(data.error)) ? 'interaction' : 'other'
         )
+      }
     }
   }
   throw new AuthError(tr('err.ms_expiro'), 'other')
+}
+
+/** URL del login interactivo en ventana (authorization code flow, sin secreto: cliente público). */
+export function authorizeUrl(p: AuthProvider, state: string): string {
+  const q = new URLSearchParams({
+    client_id: p.clientId,
+    response_type: 'code',
+    scope: p.scope,
+    redirect_uri: LIVE_DESKTOP_REDIRECT,
+    prompt: 'select_account',
+    state
+  })
+  return `https://login.live.com/oauth20_authorize.srf?${q.toString()}`
+}
+
+/** Canjea el `code` del login interactivo por tokens. */
+export async function exchangeCode(p: AuthProvider, code: string, signal?: AbortSignal): Promise<MsToken> {
+  const { res, data } = await postForm(
+    p.tokenUrl,
+    {
+      grant_type: 'authorization_code',
+      client_id: p.clientId,
+      code,
+      redirect_uri: LIVE_DESKTOP_REDIRECT,
+      scope: p.scope
+    },
+    signal
+  )
+  if (!res.ok || !data.access_token) {
+    const detalle = String(data.error_description ?? data.error ?? res.status)
+    console.warn(`[auth] canje del code rechazado: HTTP ${res.status} ${String(data.error)} - ${detalle}`)
+    throw new AuthError(tr('err.ms_error', { detalle }), kindOf(res, data.error) === 'network' ? 'network' : 'other')
+  }
+  return { accessToken: String(data.access_token), refreshToken: String(data.refresh_token ?? '') }
 }
 
 /** Renueva el access token con el refresh token guardado. Microsoft suele devolver uno nuevo. */

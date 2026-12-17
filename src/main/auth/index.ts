@@ -1,12 +1,22 @@
-import { ipcMain, shell, type BrowserWindow, type WebContents } from 'electron'
-import { authProvider, CONFIG, isPremiumEnabled } from '../../shared/config'
+import { randomUUID } from 'crypto'
+import { BrowserWindow, ipcMain, shell, type WebContents } from 'electron'
+import { authProvider, CONFIG, isPremiumEnabled, type AuthProvider } from '../../shared/config'
 import type { Account, AuthResult, DeviceCodeInfo } from '../../shared/account'
 import { makePirataAccount } from './offline'
-import { AuthError, pollForToken, refreshToken, requestDeviceCode } from './microsoft'
+import {
+  AuthError,
+  authorizeUrl,
+  exchangeCode,
+  LIVE_DESKTOP_REDIRECT,
+  pollForToken,
+  refreshToken,
+  requestDeviceCode,
+  type MsToken
+} from './microsoft'
 import { fetchMinecraftProfile } from './minecraft'
 import { clearAccount, loadAccount, loadSession, saveAccount, updateSession } from './store'
 import { errMsg } from '../errors'
-import { isAbortError } from '../http'
+import { abortError, isAbortError } from '../http'
 import { tr } from '../idioma'
 
 // Márgenes de renovación del token de Minecraft (dura ~24 h):
@@ -53,6 +63,91 @@ function openVerification(url: string): void {
   }
 }
 
+/**
+ * Login de Microsoft en una ventana propia (authorization code flow). Respaldo para las cuentas
+ * que el device code flow rechaza con interaction_required: aquí Microsoft puede mostrar el paso
+ * que le falta a la cuenta (2FA, verificación, permiso parental) y el jugador lo completa.
+ */
+function loginVentana(provider: AuthProvider, signal: AbortSignal): Promise<MsToken> {
+  return new Promise<MsToken>((resolve, reject) => {
+    if (signal.aborted) return reject(abortError())
+    const parent = getWindow()
+    const state = randomUUID()
+    const win = new BrowserWindow({
+      width: 500,
+      height: 680,
+      parent: parent && !parent.isDestroyed() ? parent : undefined,
+      modal: !!parent && !parent.isDestroyed(),
+      autoHideMenuBar: true,
+      title: 'Microsoft',
+      backgroundColor: '#ffffff',
+      webPreferences: {
+        // Partición en memoria y nueva cada vez: no se guardan cookies de Microsoft en disco.
+        partition: `ms-login-${state}`,
+        sandbox: true,
+        contextIsolation: true,
+        nodeIntegration: false
+      }
+    })
+    let done = false
+    const finish = (fn: () => void): void => {
+      if (done) return
+      done = true
+      signal.removeEventListener('abort', onAbort)
+      fn()
+      if (!win.isDestroyed()) win.close()
+    }
+    const onAbort = (): void => finish(() => reject(abortError()))
+    signal.addEventListener('abort', onAbort, { once: true })
+
+    // Microsoft termina redirigiendo a oauth20_desktop.srf?code=...&state=... (o ?error=...).
+    const onUrl = (e: { preventDefault: () => void }, url: string): void => {
+      if (!url.startsWith(LIVE_DESKTOP_REDIRECT)) return
+      e.preventDefault()
+      const q = new URL(url).searchParams
+      const code = q.get('code')
+      const error = q.get('error')
+      if (q.get('state') !== state) {
+        finish(() => reject(new AuthError(tr('err.ms_error', { detalle: 'state' }), 'other')))
+      } else if (code) {
+        finish(() => resolve(exchangeCode(provider, code, signal)))
+      } else if (error === 'access_denied') {
+        finish(() => reject(new AuthError(tr('err.ms_cancelado'), 'other')))
+      } else {
+        const detalle = q.get('error_description') ?? error ?? '?'
+        console.warn(`[auth] login en ventana rechazado: ${String(error)} - ${detalle}`)
+        finish(() => reject(new AuthError(tr('err.ms_error', { detalle }), 'other')))
+      }
+    }
+    win.webContents.on('will-redirect', onUrl)
+    win.webContents.on('will-navigate', onUrl)
+    win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
+    win.on('closed', () => finish(() => reject(new AuthError(tr('err.ms_ventana_cerrada'), 'other'))))
+    win.loadURL(authorizeUrl(provider, state)).catch(() => {
+      /* la redirección final cancelada aborta la carga: no es un error */
+    })
+  })
+}
+
+/** Token de Microsoft: device code y, si la cuenta necesita interacción, login en ventana. */
+async function obtenerTokenMs(sender: WebContents, provider: AuthProvider, signal: AbortSignal): Promise<MsToken> {
+  const dc = await requestDeviceCode(provider, signal)
+  const info: DeviceCodeInfo = {
+    userCode: dc.userCode,
+    verificationUri: dc.verificationUri,
+    expiresIn: dc.expiresIn,
+    message: dc.message
+  }
+  sendSafe(sender, 'auth:device-code', info)
+  openVerification(dc.verificationUri)
+  try {
+    return await pollForToken(provider, dc, signal)
+  } catch (e) {
+    if (e instanceof AuthError && e.kind === 'interaction') return loginVentana(provider, signal)
+    throw e
+  }
+}
+
 async function loginPremium(sender: WebContents): Promise<Account> {
   if (!isPremiumEnabled()) throw new Error(tr('err.premium_off'))
   loginAbort?.abort()
@@ -61,17 +156,7 @@ async function loginPremium(sender: WebContents): Promise<Account> {
   const providerId = CONFIG.auth.provider
   const provider = authProvider(providerId)
   try {
-    const dc = await requestDeviceCode(provider, abort.signal)
-    const info: DeviceCodeInfo = {
-      userCode: dc.userCode,
-      verificationUri: dc.verificationUri,
-      expiresIn: dc.expiresIn,
-      message: dc.message
-    }
-    sendSafe(sender, 'auth:device-code', info)
-    openVerification(dc.verificationUri)
-
-    const ms = await pollForToken(provider, dc, abort.signal)
+    const ms = await obtenerTokenMs(sender, provider, abort.signal)
     const profile = await fetchMinecraftProfile(ms.accessToken, provider.rpsPrefix)
     const account: Account = { type: 'premium', username: profile.name, uuid: profile.uuid }
     saveAccount(account, {
