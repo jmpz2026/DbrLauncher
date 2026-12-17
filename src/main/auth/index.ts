@@ -63,10 +63,13 @@ function openVerification(url: string): void {
   }
 }
 
+/** La página de login de Microsoft no cargó en la ventana: toca usar el device code. */
+class VentanaNoCargo extends Error {}
+
 /**
- * Login de Microsoft en una ventana propia (authorization code flow). Respaldo para las cuentas
- * que el device code flow rechaza con interaction_required: aquí Microsoft puede mostrar el paso
- * que le falta a la cuenta (2FA, verificación, permiso parental) y el jugador lo completa.
+ * Login de Microsoft en una ventana propia (authorization code flow). Es el login principal en PC:
+ * un solo paso, y Microsoft puede mostrar lo que le falte a la cuenta (2FA, verificación, permiso
+ * parental), cosa que el device code flow no puede (lo rechaza con interaction_required).
  */
 function loginVentana(provider: AuthProvider, signal: AbortSignal): Promise<MsToken> {
   return new Promise<MsToken>((resolve, reject) => {
@@ -121,6 +124,17 @@ function loginVentana(provider: AuthProvider, signal: AbortSignal): Promise<MsTo
     }
     win.webContents.on('will-redirect', onUrl)
     win.webContents.on('will-navigate', onUrl)
+    // Si la página de Microsoft no llega a cargar (sin red, bloqueada), se pasa al device code.
+    // -3 (ERR_ABORTED) es la redirección final cancelada por onUrl: no cuenta como fallo.
+    let cargada = false
+    win.webContents.on('did-finish-load', () => {
+      cargada = true
+    })
+    win.webContents.on('did-fail-load', (_e, codigo, descripcion, _url, principal) => {
+      if (cargada || !principal || codigo === -3) return
+      console.warn(`[auth] la ventana de login no cargó: ${codigo} ${descripcion}`)
+      finish(() => reject(new VentanaNoCargo()))
+    })
     win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
     win.on('closed', () => finish(() => reject(new AuthError(tr('err.ms_ventana_cerrada'), 'other'))))
     win.loadURL(authorizeUrl(provider, state)).catch(() => {
@@ -129,8 +143,16 @@ function loginVentana(provider: AuthProvider, signal: AbortSignal): Promise<MsTo
   })
 }
 
-/** Token de Microsoft: device code y, si la cuenta necesita interacción, login en ventana. */
+/**
+ * Token de Microsoft: login en ventana y, solo si la página no carga, device code en el navegador.
+ * Nunca se encadenan dos logins completos: Microsoft bloquea el segundo si llega justo después.
+ */
 async function obtenerTokenMs(sender: WebContents, provider: AuthProvider, signal: AbortSignal): Promise<MsToken> {
+  try {
+    return await loginVentana(provider, signal)
+  } catch (e) {
+    if (!(e instanceof VentanaNoCargo)) throw e
+  }
   const dc = await requestDeviceCode(provider, signal)
   const info: DeviceCodeInfo = {
     userCode: dc.userCode,
@@ -140,12 +162,7 @@ async function obtenerTokenMs(sender: WebContents, provider: AuthProvider, signa
   }
   sendSafe(sender, 'auth:device-code', info)
   openVerification(dc.verificationUri)
-  try {
-    return await pollForToken(provider, dc, signal)
-  } catch (e) {
-    if (e instanceof AuthError && e.kind === 'interaction') return loginVentana(provider, signal)
-    throw e
-  }
+  return pollForToken(provider, dc, signal)
 }
 
 async function loginPremium(sender: WebContents): Promise<Account> {
