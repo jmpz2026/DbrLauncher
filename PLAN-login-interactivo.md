@@ -24,7 +24,7 @@ login de Microsoft (authorization code flow, mismo client ID `00000000402b5328`,
 - 2026-12-17: diagnóstico y plan aprobado.
 - 2026-12-17: pasos 1-3 hechos en rama `fix/login-interactivo` (ventana en `auth/index.ts` → `loginVentana`, canje en `microsoft.ts` → `exchangeCode`, clave `err.ms_ventana_cerrada`). Typecheck OK. URL de authorize responde 200 con la página de login.
 - 2026-12-17: commit f6a2609, merge a main, release v1.0.40 publicado por CI (exe, AppImage, deb, latest.yml). Ventana sin probar con login real.
-- 2026-12-17: reporte tras v1.0.40: el jugador hace el device code, falla, se abre la ventana y Microsoft bloquea ese segundo login por ser seguido. Decisión del usuario: ventana primero en PC; device code solo si la página de login no carga (`VentanaNoCargo`, `did-fail-load`). Nunca dos logins encadenados. Typecheck OK, sin commit.
+- 2026-12-17: reporte tras v1.0.40: el jugador hace el device code, falla, se abre la ventana y Microsoft bloquea ese segundo login por ser seguido. Decisión del usuario: ventana primero en PC; device code solo si la página de login no carga (`VentanaNoCargo`, `did-fail-load`). Nunca dos logins encadenados. Typecheck OK. Commit 0cfc120, release v1.0.41 publicado por CI.
 
 ## Siguiente paso
-Commit + release v1.0.41, y que el jugador afectado lo pruebe. Si falla, pedir la línea `[auth]` del log.
+Que el jugador afectado pruebe v1.0.41. Si falla, pedir la línea `[auth]` del log.
