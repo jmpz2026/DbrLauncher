@@ -40,5 +40,8 @@ código con `DbrServerPack/tools/musica_midi/`, como el resto del pack.
   - DbrServerPack `a9e366ea`: `"motor": "midi"` y la pista en `COPYRIGHT.md`;
   - release v1.0.43 del launcher por tag.
 
+- 2026-12-20: CI `Build & Release` de v1.0.43 en verde. Assets publicados: setup.exe, blockmap, AppImage, .deb,
+  latest.yml y latest-linux.yml.
+
 ## Siguiente paso
-Plan cerrado. Comprobar que CI publique los assets de v1.0.43.
+Plan cerrado. No queda nada pendiente.

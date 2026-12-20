@@ -121,10 +121,9 @@
   2 F3+T, idioma en y es, Unicode forzada, y `texture_max` a 512 y vuelta a 1024. El log trae las 9 recargas.
   Un subagente revisó las 8 capturas: el texto se lee bien en todas y ninguna textura sale rota. Conclusión
   (paso B4): es del renderer de Android (GL4ES, MobileGlues o Zink), no de la lógica de los mods.
+- 2026-12-20: Fase A cerrada. Prueba a mano hecha, rama mergeada a `main` y publicada en v1.0.42.
 
 ## Siguiente paso
-Prueba a mano en este PC: Ajustes, compatibilidad "Siempre", Jugar. El juego debe abrir y el launcher debe cerrarse
-cuando Forge cargue. Después, merge a `main`, borrar la rama y release por tag con un build para el jugador del
-i3-2100. Fase B: no se reproduce en PC por ningún camino. Sigue un Android propio (APK de `DbrLauncher-android`): abrir un
+Fase A cerrada (v1.0.42). Queda solo la Fase B: no se reproduce en PC por ningún camino. Sigue un Android propio (APK de `DbrLauncher-android`): abrir un
 menú de mod, cambiar el idioma y probar con cada renderer. Sospechoso principal: `font_batch` (vertex arrays
 intercalados).
