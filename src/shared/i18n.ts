@@ -120,6 +120,26 @@ const T = {
     pt: 'O jogo fechou com erros na última vez que abriu'
   },
   'home.ver_log': { es: 'Ver log', en: 'View log', pt: 'Ver log' },
+  'home.crash_pixel': {
+    es: 'Tu gráfica no le dio OpenGL al juego (Pixel format not accelerated)',
+    en: 'Your graphics card refused OpenGL to the game (Pixel format not accelerated)',
+    pt: 'Sua placa de vídeo negou OpenGL ao jogo (Pixel format not accelerated)'
+  },
+  'home.crash_pixel_compat': {
+    es: 'Pasa con gráficas Intel antiguas en Windows 10 y 11. El modo de compatibilidad suele arreglarlo.',
+    en: 'This happens with old Intel graphics on Windows 10 and 11. Compatibility mode usually fixes it.',
+    pt: 'Isso acontece com placas Intel antigas no Windows 10 e 11. O modo de compatibilidade costuma resolver.'
+  },
+  'home.crash_pixel_sin_salida': {
+    es: 'Actualiza el driver de tu gráfica, o elige otro Java 8 en Ajustes (por ejemplo 8u51).',
+    en: 'Update your graphics driver, or pick another Java 8 in Settings (for example 8u51).',
+    pt: 'Atualize o driver da placa de vídeo, ou escolha outro Java 8 em Configurações (por exemplo 8u51).'
+  },
+  'home.compat_reintentar': {
+    es: 'Activar compatibilidad y reintentar',
+    en: 'Turn on compatibility and retry',
+    pt: 'Ativar compatibilidade e tentar de novo'
+  },
   'home.descartar': { es: 'Descartar', en: 'Dismiss', pt: 'Descartar' },
   'home.en_marcha': { es: 'Minecraft en marcha', en: 'Minecraft is running', pt: 'Minecraft em execução' },
   'home.mods_al_dia': { es: 'Mods al día', en: 'Mods up to date', pt: 'Mods em dia' },
@@ -318,6 +338,42 @@ const T = {
     en: 'It will be downloaded automatically (Temurin/Adoptium) for your system.',
     pt: 'Será baixado automaticamente (Temurin/Adoptium) para o seu sistema.'
   },
+  'ajustes.java_manual': { es: 'Java elegido a mano', en: 'Custom Java', pt: 'Java escolhido manualmente' },
+  'ajustes.java_manual_ninguno': {
+    es: 'Ninguno: se usa el Java del launcher',
+    en: 'None: the launcher Java is used',
+    pt: 'Nenhum: usa o Java do launcher'
+  },
+  'ajustes.java_manual_desc': {
+    es: 'Solo si el Java del launcher no te funciona. Tiene que ser Java 8.',
+    en: 'Only if the launcher Java does not work for you. It must be Java 8.',
+    pt: 'Só se o Java do launcher não funcionar para você. Tem que ser Java 8.'
+  },
+  'ajustes.java_examinar': { es: 'Examinar…', en: 'Browse…', pt: 'Procurar…' },
+  'ajustes.java_restablecer': { es: 'Restablecer', en: 'Reset', pt: 'Restaurar' },
+  'ajustes.java_elegir_titulo': {
+    es: 'Elige java.exe de Java 8',
+    en: 'Choose the Java 8 java.exe',
+    pt: 'Escolha o java.exe do Java 8'
+  },
+  'ajustes.compat_intel': {
+    es: 'Compatibilidad con gráficas Intel antiguas',
+    en: 'Old Intel graphics compatibility',
+    pt: 'Compatibilidade com placas Intel antigas'
+  },
+  'ajustes.compat_auto': { es: 'Automático', en: 'Automatic', pt: 'Automático' },
+  'ajustes.compat_on': { es: 'Siempre', en: 'Always', pt: 'Sempre' },
+  'ajustes.compat_off': { es: 'Nunca', en: 'Never', pt: 'Nunca' },
+  'ajustes.compat_desc': {
+    es: 'Para Intel HD 2000/3000 y anteriores en Windows 10 y 11, que cierran el juego con «Pixel format not accelerated». En automático se activa solo si detecta una de esas gráficas.',
+    en: 'For Intel HD 2000/3000 and older on Windows 10 and 11, which close the game with "Pixel format not accelerated". Automatic turns it on only if one of those cards is detected.',
+    pt: 'Para Intel HD 2000/3000 e anteriores no Windows 10 e 11, que fecham o jogo com "Pixel format not accelerated". No automático, só liga se detectar uma dessas placas.'
+  },
+  'ajustes.compat_manual': {
+    es: 'No se aplica al Java elegido a mano.',
+    en: 'It does not apply to a custom Java.',
+    pt: 'Não se aplica ao Java escolhido manualmente.'
+  },
   'ajustes.java_reinstalar': { es: 'Reinstalar', en: 'Reinstall', pt: 'Reinstalar' },
   'ajustes.java_descargar': { es: 'Descargar Java 8', en: 'Download Java 8', pt: 'Baixar Java 8' },
 
@@ -456,9 +512,19 @@ const T = {
   'err.sin_sesion': { es: 'No hay sesión iniciada.', en: 'You are not logged in.', pt: 'Você não está logado.' },
   'err.java_descarga': { es: 'Descarga de Java falló ({status}).', en: 'Java download failed ({status}).', pt: 'O download do Java falhou ({status}).' },
   'err.java_no_8': {
-    es: 'El runtime descargado no es Java 8: {detalle}',
-    en: 'The downloaded runtime is not Java 8: {detalle}',
-    pt: 'O runtime baixado não é Java 8: {detalle}'
+    es: 'Este Java no es Java 8: {detalle}',
+    en: 'This Java is not Java 8: {detalle}',
+    pt: 'Este Java não é Java 8: {detalle}'
+  },
+  'err.java_manual_falta': {
+    es: 'No se encuentra el Java elegido ({ruta}). Elige otro o restablécelo en Ajustes.',
+    en: 'The chosen Java was not found ({ruta}). Pick another one or reset it in Settings.',
+    pt: 'O Java escolhido não foi encontrado ({ruta}). Escolha outro ou restaure em Configurações.'
+  },
+  'err.java_manual_no_exe': {
+    es: 'Elige el archivo java.exe o javaw.exe dentro de la carpeta bin de Java 8.',
+    en: 'Pick the java.exe or javaw.exe file inside the Java 8 bin folder.',
+    pt: 'Escolha o arquivo java.exe ou javaw.exe dentro da pasta bin do Java 8.'
   },
   'err.java_iniciar': { es: 'No se pudo iniciar java: {detalle}', en: 'Could not start java: {detalle}', pt: 'Não foi possível iniciar o java: {detalle}' },
   'err.manifest': {

@@ -29,7 +29,15 @@ export interface LauncherSettings {
   // Música de fondo del launcher (opcional, apagada por defecto) y su volumen 0..1.
   musicaActiva: boolean
   musicaVolumen: number
+  // Java elegido a mano (ruta a java.exe/javaw.exe), o null para el gestionado. Solo lo fija el
+  // IPC java:elegir tras validar que es Java 8; settings:set no lo acepta (ver main/java).
+  javaPersonalizado: string | null
+  // javaw sin la marca de Windows 10 para Intel HD 2000/3000 y GMA (main/java/compat.ts):
+  // 'auto' lo usa si detecta esa gráfica, 'on' siempre, 'off' nunca.
+  compatIntel: CompatIntel
 }
+
+export type CompatIntel = 'auto' | 'on' | 'off'
 
 /**
  * Flags GC por defecto (los mismos que el launcher oficial de Mojang para Java 8 / G1).
@@ -61,7 +69,9 @@ export const DEFAULT_SETTINGS: LauncherSettings = {
   liteProposal: 'none',
   idioma: null,
   musicaActiva: false,
-  musicaVolumen: 0.05
+  musicaVolumen: 0.05,
+  javaPersonalizado: null,
+  compatIntel: 'auto'
 }
 
 /** RAM mínima asignable al juego (GB). */

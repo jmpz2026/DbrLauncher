@@ -13,3 +13,6 @@ export interface JavaProgress {
 }
 
 export type JavaResult = { ok: true; info: JavaInfo } | { ok: false; error: string }
+
+/** Resultado de elegir un Java a mano (vacío y ok false si el jugador canceló el diálogo). */
+export type JavaEleccion = { ok: true; ruta: string; version: string } | { ok: false; error: string }

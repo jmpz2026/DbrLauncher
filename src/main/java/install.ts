@@ -85,7 +85,7 @@ export function locateJava(root: string): string | null {
 }
 
 /** Ejecuta `java -version` y confirma que es Java 8. Devuelve la versión detectada. */
-function verifyJava(javaPath: string): Promise<string> {
+export function verifyJava(javaPath: string): Promise<string> {
   return new Promise((resolve, reject) => {
     const p = spawn(javaPath, ['-version'])
     // Un java.exe que se cuelga (antivirus escaneándolo, JRE roto) no puede bloquear el launch.

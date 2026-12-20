@@ -1,12 +1,12 @@
 import { app, ipcMain } from 'electron'
 import { spawn } from 'child_process'
-import { closeSync, existsSync, fstatSync, mkdirSync, openSync, readSync } from 'fs'
+import { closeSync, existsSync, fstatSync, mkdirSync, openSync, readFileSync, readSync, statSync } from 'fs'
 import { join } from 'path'
 import { CONFIG } from '../../shared/config'
 import type { LaunchProgress, LaunchResult, LaunchStatus } from '../../shared/launch'
 import { loadAccount } from '../auth/store'
 import { ensureMcToken } from '../auth'
-import { ensureJava } from '../java'
+import { javaParaLanzar } from '../java'
 import { loadSettings, sanitizeJvmArgs } from '../settings'
 import { buildLaunchArgs, type LaunchContext } from './args'
 import { mergeVersions, type VersionJson } from './version'
@@ -88,11 +88,14 @@ async function prepare(onProgress: OnProgress): Promise<Prepared> {
   return { version, classpath, nativesDir }
 }
 
-/** Prepara todo y lanza el juego. Resuelve cuando el proceso arranca. */
+/**
+ * Prepara todo y lanza el juego. Resuelve cuando el juego abrió su ventana (true) o cuando
+ * salió antes de abrirla (false: crash al arrancar).
+ */
 export async function launch(
   onProgress: OnProgress,
   onStatus: (s: LaunchStatus) => void
-): Promise<void> {
+): Promise<boolean> {
   const account = loadAccount()
   if (!account) throw new Error(tr('err.sin_sesion'))
 
@@ -101,7 +104,7 @@ export async function launch(
   const accessToken = (await ensureMcToken()) ?? '0'
   const jvmExtra = sanitizeJvmArgs(settings.jvmArgs)
 
-  const java = await ensureJava((jp) => onProgress({ phase: 'java', percent: jp.percent }))
+  const java = await javaParaLanzar((jp) => onProgress({ phase: 'java', percent: jp.percent }))
 
   const prep = await prepare(onProgress)
   if (!prep.version.minecraftArguments) {
@@ -135,12 +138,10 @@ export async function launch(
   const gameDir = getGameDir()
   mkdirSync(gameDir, { recursive: true })
 
-  // En Windows lanzar con javaw.exe (sin consola) en vez de java.exe. NO usar windowsHide:
-  // con java.exe pondría SW_HIDE en el arranque y LWJGL2 crea la ventana del juego OCULTA
-  // (el proceso corre pero no se ve Minecraft). stdout/stderr van a un archivo por descriptor
-  // (no pipe del padre) y `detached` + `unref` hacen el juego independiente del launcher.
-  const exe =
-    process.platform === 'win32' ? java.path.replace(/java\.exe$/i, 'javaw.exe') : java.path
+  // java.exe es javaw.exe en Windows (sin consola; ver javaParaLanzar). stdout/stderr van a un
+  // archivo por descriptor (no pipe del padre) y `detached` + `unref` hacen el juego
+  // independiente del launcher.
+  const exe = java.exe
   const logFd = openSync(join(gameDir, 'launcher-game.log'), 'w')
   const child = spawn(exe, args, {
     cwd: gameDir,
@@ -163,10 +164,78 @@ export async function launch(
   }
 
   // Salida con código != 0 = crash: adjuntamos el final del log para diagnóstico en la UI.
-  child.on('exit', (code) => {
-    const exitCode = code ?? -1
-    const logTail = exitCode !== 0 ? readGameLogTail() : undefined
-    onStatus({ state: 'exited', code: exitCode, logTail })
+  const salida = new Promise<void>((resolve) => {
+    child.on('exit', (code) => {
+      const exitCode = code ?? -1
+      const logTail = exitCode !== 0 ? readGameLogTail() : undefined
+      const causa = exitCode !== 0 && logContiene(PIXEL_FORMAT) ? 'pixel_format' : undefined
+      onStatus({ state: 'exited', code: exitCode, logTail, causa, compat: java.compat })
+      resolve()
+    })
+  })
+
+  // No resolver (y que el launcher se cierre) hasta que el juego pase la creación de la ventana:
+  // un crash de OpenGL al arrancar ("Pixel format not accelerated") se vería solo en el log.
+  return Promise.race([
+    salida.then(() => false),
+    ventanaCreada(join(gameDir, 'launcher-game.log')).then(() => true)
+  ])
+}
+
+/**
+ * Busca en el log entero del juego (hasta 8 MB). El crash report pone la causa arriba y la lista
+ * de mods debajo, así que no basta con las últimas líneas.
+ */
+function logContiene(re: RegExp): boolean {
+  try {
+    const p = join(getGameDir(), 'launcher-game.log')
+    if (statSync(p).size > 8 * 1024 * 1024) return false
+    return re.test(readFileSync(p, 'utf-8'))
+  } catch {
+    return false
+  }
+}
+
+/** Driver sin OpenGL acelerado para este proceso (Intel antigua en Windows 10, sobre todo). */
+const PIXEL_FORMAT = /Pixel format not accelerated/i
+/** Líneas que salen después de Display.create(): la ventana ya existe. */
+const VENTANA_LISTA = /Forge Mod Loader has identified \d+ mods|Reloading ResourceManager/
+const ESPERA_MAX_MS = 90_000
+
+/**
+ * Lee el log del juego cada segundo, solo lo nuevo, hasta ver que la ventana se creó o hasta
+ * ESPERA_MAX_MS (equipos lentos tardan en llegar ahí, pero tampoco se espera para siempre).
+ */
+function ventanaCreada(logPath: string): Promise<void> {
+  return new Promise((resolve) => {
+    let leido = 0
+    let resto = ''
+    const fin = Date.now() + ESPERA_MAX_MS
+    const t = setInterval(() => {
+      if (Date.now() > fin) return terminar()
+      try {
+        const fd = openSync(logPath, 'r')
+        try {
+          const size = fstatSync(fd).size
+          if (size <= leido) return
+          const buf = Buffer.alloc(Math.min(size - leido, 1024 * 1024))
+          readSync(fd, buf, 0, buf.length, leido)
+          leido += buf.length
+          const texto = resto + buf.toString('utf-8')
+          const corte = texto.lastIndexOf('\n')
+          resto = corte >= 0 ? texto.slice(corte + 1) : texto
+          if (VENTANA_LISTA.test(texto)) terminar()
+        } finally {
+          closeSync(fd)
+        }
+      } catch {
+        /* el log aún no existe o está bloqueado: siguiente vuelta */
+      }
+    }, 1000)
+    function terminar(): void {
+      clearInterval(t)
+      resolve()
+    }
   })
 }
 
@@ -192,14 +261,15 @@ export function registerLaunch(): void {
     if (launching) return { ok: false, error: tr('err.lanzando') }
     launching = true
     try {
-      await launch(
+      const juegoVivo = await launch(
         (p) => e.sender.send('launch:progress', p),
         (s) => e.sender.send('launch:status', s)
       )
-      // MC arrancó y es un proceso independiente (detached/unref): cerramos el launcher
-      // para liberar toda su RAM durante la partida. Pequeño margen para que el renderer
-      // muestre el estado "iniciado" antes de salir.
-      setTimeout(() => app.quit(), 2000)
+      // MC abrió su ventana y es un proceso independiente (detached/unref): cerramos el
+      // launcher para liberar toda su RAM durante la partida. Si el juego ya salió (crash al
+      // arrancar), el launcher se queda para mostrar el aviso. Pequeño margen para que el
+      // renderer muestre el estado "iniciado" antes de salir.
+      if (juegoVivo) setTimeout(() => app.quit(), 2000)
       return { ok: true }
     } catch (err) {
       const error = errMsg(err)

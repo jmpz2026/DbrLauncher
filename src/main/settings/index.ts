@@ -83,6 +83,9 @@ export function loadSettings(): LauncherSettings {
   // por encima de la RAM real causa thrashing y pantalla negra al cargar. Corrige en memoria
   // a los users que ya quedaron con un valor demasiado alto (p.ej. 4G en un equipo de 4GB).
   cache.ramGb = Math.min(Math.max(cache.ramGb, MIN_RAM_GB), maxRamGb())
+  // Un settings.json editado a mano no debe colar tipos raros en el lanzamiento.
+  if (typeof cache.javaPersonalizado !== 'string' || !cache.javaPersonalizado) cache.javaPersonalizado = null
+  if (!COMPAT_INTEL.has(cache.compatIntel)) cache.compatIntel = 'auto'
   return cache
 }
 
@@ -112,6 +115,7 @@ function markVariantChange(patch: Partial<LauncherSettings>): Partial<LauncherSe
 
 const VARIANTS = new Set(['full', 'lite', 'experimental'])
 const LITE_ANSWERS = new Set(['none', 'accepted', 'rejected'])
+const COMPAT_INTEL = new Set(['auto', 'on', 'off'])
 const int = (v: unknown, min: number, max: number): number | undefined =>
   typeof v === 'number' && Number.isFinite(v) ? Math.min(Math.max(Math.round(v), min), max) : undefined
 
@@ -145,5 +149,9 @@ function sanitizePatch(raw: unknown): Partial<LauncherSettings> {
   if (p.idioma === null || (typeof p.idioma === 'string' && /^[a-z]{2}_[A-Z]{2}$/.test(p.idioma))) {
     out.idioma = p.idioma as string | null
   }
+  if (typeof p.compatIntel === 'string' && COMPAT_INTEL.has(p.compatIntel)) {
+    out.compatIntel = p.compatIntel as LauncherSettings['compatIntel']
+  }
+  // javaPersonalizado NO entra por aquí: solo por java:elegir, que valida el ejecutable.
   return out
 }

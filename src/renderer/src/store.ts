@@ -3,7 +3,7 @@ import type { Account } from '../../shared/account'
 import type { SyncProgress, SyncSummary } from '../../shared/sync'
 import type { JavaInfo, JavaProgress } from '../../shared/java'
 import type { LaunchProgress } from '../../shared/launch'
-import { DEFAULT_JVM_ARGS, type LauncherSettings, type ModpackVariant } from '../../shared/settings'
+import { DEFAULT_JVM_ARGS, type CompatIntel, type LauncherSettings, type ModpackVariant } from '../../shared/settings'
 import type { ServerStatus } from '../../shared/status'
 import type { UpdateStatus } from '../../shared/update'
 import { langDe, t, type Lang } from '../../shared/i18n'
@@ -42,7 +42,9 @@ export const mustSync = (s: {
 
 // Señales de que el último arranque del juego terminó en crash (para avisar al re-abrir).
 const CRASH_RE =
-  /---- Minecraft Crash Report ----|Exception in thread|A fatal error has been detected|#\s+A fatal error/i
+  /---- Minecraft Crash Report ----|Exception in thread|A fatal error has been detected|#\s+A fatal error|Pixel format not accelerated/i
+/** Driver sin OpenGL acelerado para el proceso (Intel HD 2000/3000 en Windows 10): mismo texto que main. */
+const PIXEL_RE = /Pixel format not accelerated/i
 
 interface State {
   tab: Tab
@@ -89,6 +91,10 @@ interface State {
   gameLog: string
   logOpen: boolean
   lastCrash: boolean // el último arranque terminó con señales de error
+  // Crash reconocido: 'pixel_format' = driver sin OpenGL acelerado (Intel antigua en Win10).
+  crashCausa: 'pixel_format' | null
+  crashConCompat: boolean // ese arranque ya iba con el modo de compatibilidad Intel
+  reintentarConCompat: () => Promise<void>
   openLog: () => Promise<void>
   closeLog: () => void
   dismissCrash: () => void
@@ -100,6 +106,8 @@ interface State {
   javaError: string
   loadJava: () => Promise<void>
   ensureJava: (force?: boolean) => Promise<void>
+  elegirJava: () => Promise<void>
+  quitarJavaManual: () => Promise<void>
 
   // Ajustes (persistidos)
   ramGb: number
@@ -113,6 +121,8 @@ interface State {
   modpackSyncPending: boolean // cambio de variante sin sincronizar todavía
   musicaActiva: boolean // música de fondo del launcher
   musicaVolumen: number // 0..1
+  javaPersonalizado: string | null // Java elegido a mano (solo lo fija main tras validarlo)
+  compatIntel: CompatIntel // javaw sin marca de Windows 10 para Intel antiguas
   maxRamGb: number // tope asignable según la RAM del equipo (deja headroom al SO)
   totalRamGb: number // RAM física total del equipo (para el aviso)
   loadSettings: () => Promise<void>
@@ -144,7 +154,9 @@ function fromSettings(s: LauncherSettings): Partial<State> {
     modpackSeedPending: s.modpackSeedPending,
     modpackSyncPending: s.modpackSyncPending,
     musicaActiva: s.musicaActiva,
-    musicaVolumen: s.musicaVolumen
+    musicaVolumen: s.musicaVolumen,
+    javaPersonalizado: s.javaPersonalizado,
+    compatIntel: s.compatIntel
   }
 }
 
@@ -198,7 +210,9 @@ export const useStore = create<State>((set, get) => ({
     // inspeccionamos el log del último arranque en busca de señales de error.
     try {
       const log = await window.dbr?.readGameLog?.()
-      if (log && CRASH_RE.test(log)) set({ lastCrash: true, gameLog: log })
+      if (log && CRASH_RE.test(log)) {
+        set({ lastCrash: true, gameLog: log, crashCausa: PIXEL_RE.test(log) ? 'pixel_format' : null })
+      }
     } catch {
       /* sin log, sin aviso */
     }
@@ -261,7 +275,9 @@ export const useStore = create<State>((set, get) => ({
       if (s.state === 'running') set({ gameRunning: true, launching: false, launchProgress: null })
       else if (s.state === 'exited') {
         // Crash antes de que el launcher se cierre (p. ej. en dev): el main adjunta el log.
-        if (s.code !== 0 && s.logTail) set({ lastCrash: true, gameLog: s.logTail })
+        if (s.code !== 0 && s.logTail) {
+          set({ lastCrash: true, gameLog: s.logTail, crashCausa: s.causa ?? null, crashConCompat: !!s.compat })
+        }
         set({ gameRunning: false })
         offS()
       } else if (s.state === 'error') {
@@ -319,7 +335,15 @@ export const useStore = create<State>((set, get) => ({
     set({ gameLog, logOpen: true })
   },
   closeLog: () => set({ logOpen: false }),
-  dismissCrash: () => set({ lastCrash: false }),
+  dismissCrash: () => set({ lastCrash: false, crashCausa: null, crashConCompat: false }),
+  crashCausa: null,
+  crashConCompat: false,
+  reintentarConCompat: async () => {
+    await get().setSetting({ compatIntel: 'on' })
+    await get().flushSettings()
+    get().dismissCrash()
+    await get().play()
+  },
 
   javaInfo: null,
   javaBusy: false,
@@ -343,6 +367,18 @@ export const useStore = create<State>((set, get) => ({
       set({ javaBusy: false, javaProgress: null })
     }
   },
+  elegirJava: async () => {
+    if (!window.dbr?.java) return
+    set({ javaError: '' })
+    const res = await window.dbr.java.elegir()
+    if (res.ok) set({ javaPersonalizado: res.ruta })
+    else if (res.error) set({ javaError: res.error })
+  },
+  quitarJavaManual: async () => {
+    if (!window.dbr?.java) return
+    await window.dbr.java.quitarManual()
+    set({ javaPersonalizado: null, javaError: '' })
+  },
 
   ramGb: 3,
   width: 854,
@@ -355,6 +391,8 @@ export const useStore = create<State>((set, get) => ({
   modpackSyncPending: false,
   musicaActiva: false,
   musicaVolumen: 0.05,
+  javaPersonalizado: null,
+  compatIntel: 'auto',
   maxRamGb: 16,
   totalRamGb: 0,
   loadSettings: async () => {

@@ -96,10 +96,33 @@ function StatusArea({ ram }: { ram: number }): JSX.Element {
   const lastCrash = useStore((s) => s.lastCrash)
   const openLog = useStore((s) => s.openLog)
   const dismissCrash = useStore((s) => s.dismissCrash)
+  const crashCausa = useStore((s) => s.crashCausa)
+  const crashConCompat = useStore((s) => s.crashConCompat)
+  const javaPersonalizado = useStore((s) => s.javaPersonalizado)
+  const reintentarConCompat = useStore((s) => s.reintentarConCompat)
   const tr = useT()
 
   if (syncing) return <SyncBar />
   if (launching) return <LaunchBar />
+
+  if (lastCrash && !gameRunning && crashCausa === 'pixel_format') {
+    // Intel antigua en Windows 10: el driver niega OpenGL a javaw.exe. Con el Java gestionado
+    // se puede reintentar con javaw-compat.exe; si ya se probó, o el Java es del jugador, no.
+    const puedeCompat = !crashConCompat && !javaPersonalizado
+    return (
+      <div role="alert" className="mc-panel mt-1 flex max-w-lg flex-col items-center gap-2 !border-error px-5 py-3 text-center">
+        <p className="text-sm text-error">{tr('home.crash_pixel')}</p>
+        <p className="text-[13px] leading-relaxed text-muted">
+          {puedeCompat ? tr('home.crash_pixel_compat') : tr('home.crash_pixel_sin_salida')}
+        </p>
+        <div className="flex gap-3">
+          {puedeCompat && <Btn onClick={() => void reintentarConCompat()}>{tr('home.compat_reintentar')}</Btn>}
+          <Btn onClick={() => void openLog()}>{tr('home.ver_log')}</Btn>
+          <Btn onClick={dismissCrash}>{tr('home.descartar')}</Btn>
+        </div>
+      </div>
+    )
+  }
 
   if (lastCrash && !gameRunning) {
     return (

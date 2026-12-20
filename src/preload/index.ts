@@ -1,7 +1,7 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import type { Account, AuthResult, DeviceCodeInfo } from '../shared/account'
 import type { SyncProgress, SyncResult } from '../shared/sync'
-import type { JavaInfo, JavaProgress, JavaResult } from '../shared/java'
+import type { JavaEleccion, JavaInfo, JavaProgress, JavaResult } from '../shared/java'
 import type { LaunchProgress, LaunchResult, LaunchStatus } from '../shared/launch'
 import type { LauncherSettings, RamLimits } from '../shared/settings'
 import type { ServerStatus } from '../shared/status'
@@ -49,6 +49,8 @@ const api = {
   java: {
     get: (): Promise<JavaInfo | null> => ipcRenderer.invoke('java:get'),
     ensure: (force = false): Promise<JavaResult> => ipcRenderer.invoke('java:ensure', force),
+    elegir: (): Promise<JavaEleccion> => ipcRenderer.invoke('java:elegir'),
+    quitarManual: (): Promise<void> => ipcRenderer.invoke('java:quitarManual'),
     onProgress: (cb: (v: JavaProgress) => void): (() => void) => on('java:progress', cb)
   },
 

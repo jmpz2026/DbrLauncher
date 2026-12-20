@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import type { ModpackVariant } from '../../../shared/settings'
+import type { CompatIntel, ModpackVariant } from '../../../shared/settings'
 import { useStore } from '../store'
 import { useT } from '../i18n'
 import { LANGS, LANG_NAME, MC_LANG, existe, type Clave } from '../../../shared/i18n'
@@ -500,7 +500,18 @@ function JavaPanel(): JSX.Element {
   const progress = useStore((s) => s.javaProgress)
   const error = useStore((s) => s.javaError)
   const ensureJava = useStore((s) => s.ensureJava)
+  const javaPersonalizado = useStore((s) => s.javaPersonalizado)
+  const compatIntel = useStore((s) => s.compatIntel)
+  const elegirJava = useStore((s) => s.elegirJava)
+  const quitarJavaManual = useStore((s) => s.quitarJavaManual)
+  const setSetting = useStore((s) => s.setSetting)
   const tr = useT()
+
+  const compatOpciones: { id: CompatIntel; label: string }[] = [
+    { id: 'auto', label: tr('ajustes.compat_auto') },
+    { id: 'on', label: tr('ajustes.compat_on') },
+    { id: 'off', label: tr('ajustes.compat_off') }
+  ]
 
   let phaseLabel = tr('comun.preparando')
   if (progress?.phase === 'download') phaseLabel = tr('ajustes.java_descargando', { pct: progress.percent ?? 0 })
@@ -537,6 +548,48 @@ function JavaPanel(): JSX.Element {
           </Btn>
         </div>
       )}
+
+      <div className="flex flex-col gap-1.5">
+        <span className="text-[13px] text-muted">{tr('ajustes.java_manual')}</span>
+        <div className="flex items-center gap-3">
+          <span
+            className="mc-inset min-w-0 flex-1 truncate px-3 py-2 font-mono text-xs text-text"
+            title={javaPersonalizado ?? undefined}
+          >
+            {javaPersonalizado ?? tr('ajustes.java_manual_ninguno')}
+          </span>
+          <Btn size="md" onClick={() => void elegirJava()} className="shrink-0">
+            {tr('ajustes.java_examinar')}
+          </Btn>
+          {javaPersonalizado && (
+            <Btn size="md" onClick={() => void quitarJavaManual()} className="shrink-0">
+              {tr('ajustes.java_restablecer')}
+            </Btn>
+          )}
+        </div>
+        <p className="text-[13px] leading-relaxed text-muted">{tr('ajustes.java_manual_desc')}</p>
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <span className="text-[13px] text-muted">{tr('ajustes.compat_intel')}</span>
+        <div className="flex gap-3">
+          {compatOpciones.map((o) => (
+            <button
+              key={o.id}
+              type="button"
+              aria-pressed={compatIntel === o.id}
+              disabled={!!javaPersonalizado}
+              onClick={() => void setSetting({ compatIntel: o.id })}
+              className={`${btnClass({ size: 'md', on: compatIntel === o.id })} flex-1 disabled:opacity-50`}
+            >
+              {o.label}
+            </button>
+          ))}
+        </div>
+        <p className="text-[13px] leading-relaxed text-muted">
+          {javaPersonalizado ? tr('ajustes.compat_manual') : tr('ajustes.compat_desc')}
+        </p>
+      </div>
 
       {error && (
         <p role="alert" className="text-[13px] text-error">
