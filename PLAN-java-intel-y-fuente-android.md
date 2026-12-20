@@ -137,6 +137,8 @@
 - 2026-12-20: pack 6.11.0 rehecho desde `82bb09ab` (`c772d5003a2b`). Instalado en TESTEO, en el cliente local
   (`%APPDATA%/dbr-launcher/game/mods`) y en DBR-ASSETS experimental (`3fcb808`, Action del mirror en verde).
   Preparado en `_deploy/2026-12-20-general-update-3` para prod, sin subir. Full y lite no se tocaron.
+- 2026-12-20: los 6 solapes de `auditar-mixins.py` ya estaban en el 6.10.0; revisados y anotados (DbrServerPack
+  `3e0ff215`). `check` del despliegue repetido sin avisos. Launcher: `v1.0.43` ya publicado, sin tag nuevo.
 
 ## Siguiente paso
 Subir a prod con el general update 3 (`_deploy/2026-12-20-general-update-3`), con full y lite a la vez. Después,
