@@ -232,9 +232,9 @@ const T = {
   },
   'ajustes.volumen': { es: 'Volumen', en: 'Volume', pt: 'Volume' },
   'ajustes.credito_musica': {
-    es: 'La música del launcher es nuestra, generada en local con Stable Audio Open 1.0 de Stability AI (Stability AI Community License).',
-    en: 'The launcher music is ours, generated locally with Stable Audio Open 1.0 by Stability AI (Stability AI Community License).',
-    pt: 'A música do launcher é nossa, gerada localmente com o Stable Audio Open 1.0 da Stability AI (Stability AI Community License).'
+    es: 'La música del launcher es nuestra: compuesta en código y tocada con los bancos libres VSCO 2 Community Edition (Versilian Studios), Osiris Piano y los de Karoryfer Samples, todos CC0.',
+    en: 'The launcher music is ours: composed in code and played with the free sample libraries VSCO 2 Community Edition (Versilian Studios), Osiris Piano and Karoryfer Samples, all CC0.',
+    pt: 'A música do launcher é nossa: composta em código e tocada com os bancos livres VSCO 2 Community Edition (Versilian Studios), Osiris Piano e os da Karoryfer Samples, todos CC0.'
   },
   'ajustes.creditos': { es: 'Créditos y permisos', en: 'Credits and permissions', pt: 'Créditos e permissões' },
   'ajustes.credito_npcdbc': {

@@ -1,6 +1,6 @@
 {
   "name": "dbr-launcher",
-  "version": "1.0.42",
+  "version": "1.0.43",
   "description": "Launcher de la comunidad Dbr — Minecraft Forge 1.7.10",
   "author": "Dbr",
   "main": "./out/main/index.js",

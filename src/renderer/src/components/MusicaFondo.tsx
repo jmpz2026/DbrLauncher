@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store'
 import pista from '../assets/musica.ogg'
 
-// Música de fondo opcional (Ajustes, apagada por defecto). Pista propia generada en local con
-// Stable Audio Open (tools/musica_prompts.json de DbrServerPack, "launcher_menu"). Se calla
+// Música de fondo opcional (Ajustes, apagada por defecto). Pista propia compuesta en código
+// (tools/musica_midi/pistas/launcher_menu.py de DbrServerPack). Se calla
 // mientras el juego arranca o corre y cuando la ventana está minimizada.
 export default function MusicaFondo(): null {
   const activa = useStore((s) => s.musicaActiva)

@@ -155,9 +155,12 @@ const CREDITS: { title: string; text: Clave; links: { label: Clave | string; hre
     ]
   },
   {
-    title: 'Stable Audio Open',
+    title: 'VSCO 2 CE · Osiris Piano · Karoryfer Samples',
     text: 'ajustes.credito_musica',
-    links: [{ label: 'Powered by Stability AI', href: 'https://stability.ai/license' }]
+    links: [
+      { label: 'VSCO 2 CE', href: 'https://github.com/sgossner/VSCO-2-CE' },
+      { label: 'Karoryfer Samples', href: 'https://www.karoryfer.com' }
+    ]
   },
   {
     title: 'SrAjolote',
