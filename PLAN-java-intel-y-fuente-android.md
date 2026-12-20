@@ -122,8 +122,18 @@
   Un subagente revisó las 8 capturas: el texto se lee bien en todas y ninguna textura sale rota. Conclusión
   (paso B4): es del renderer de Android (GL4ES, MobileGlues o Zink), no de la lógica de los mods.
 - 2026-12-20: Fase A cerrada. Prueba a mano hecha, rama mergeada a `main` y publicada en v1.0.42.
+- 2026-12-20: cambio de decisión: sí se le pide la prueba a un jugador de Android, con una guía corta en el
+  chat. Prueba 1: apagar "Texto y chat en bloque" (Opciones > Video > Módulos). Prueba 2: cambiar el renderer
+  en Zalith. Se piden capturas y el `latest.log`.
+- 2026-12-20: investigación por código e internet, sin causa confirmada. Hallazgos: `font_batch` es lo único que
+  dibuja texto con vertex arrays de cliente (`TextBatch.drawArrays`). En PC, LWJGL2 rechaza esos arrays si hay un
+  VBO enganchado y el código cae al modo inmediato (`TextBatch.java:189`). En Zalith la capa LWJGL3 no hace esa
+  comprobación, así que ese respaldo nunca salta. `ArregloFuenteCliente` y `TextureCap` suben la imagen entera
+  sin desfase de filas, y nadie deja `GL_UNPACK_*` cambiado. En internet no hay un reporte igual; lo más
+  parecido es el `BatchingFontRenderer` de Angelica, que falla con MobileGlues (otro síntoma, crash al iniciar).
+  Arreglo: en Android `font_batch` dibuja siempre con `glBegin/glEnd` (`Plataforma.esAndroid()`). Build
+  standalone y JUnit en verde. Commit y push a `main` en DbrServerPack y en DbrLauncher.
 
 ## Siguiente paso
-Fase A cerrada (v1.0.42). Queda solo la Fase B: no se reproduce en PC por ningún camino. Sigue un Android propio (APK de `DbrLauncher-android`): abrir un
-menú de mod, cambiar el idioma y probar con cada renderer. Sospechoso principal: `font_batch` (vertex arrays
-intercalados).
+Publicar el jar combinado en DBR-ASSETS (`docs/claude/publicar-modpack.md` de DbrServerPack). Después, que el
+jugador de Android pruebe sin tocar nada. Si sigue roto, usar la guía de dos pruebas (renderer y `latest.log`).
