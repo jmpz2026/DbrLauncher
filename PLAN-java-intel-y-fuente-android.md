@@ -97,7 +97,13 @@
   `electron-vite build` pasan. La espera del arranque busca `Forge Mod Loader has identified N mods` en
   `launcher-game.log`, con tope de 90 s.
 
+- 2026-12-20: Fase A commiteada en la rama (`6034e0d`). Falta la prueba a mano del usuario antes del merge.
+- 2026-12-20: decisión del usuario para la Fase B: no se le piden datos al jugador de Android. La reproducción
+  la hacemos nosotros. Se quita el paso B1 y se empieza por B2 (PC con dbr-test, con `texture_cap` a 1024 y
+  `font_batch` encendido). Si en PC no sale, probar en Android propio (APK de `DbrLauncher-android`) con cada
+  renderer.
+
 ## Siguiente paso
 Prueba a mano en este PC: Ajustes, compatibilidad "Siempre", Jugar. El juego debe abrir y el launcher debe cerrarse
 cuando Forge cargue. Después, merge a `main`, borrar la rama y release por tag con un build para el jugador del
-i3-2100. Fase B: pedir los datos al jugador de Android.
+i3-2100. Fase B: empezar por B2 en una sesión nueva (`/clear`), leyendo este plan.
