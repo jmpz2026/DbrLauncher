@@ -102,8 +102,29 @@
   la hacemos nosotros. Se quita el paso B1 y se empieza por B2 (PC con dbr-test, con `texture_cap` a 1024 y
   `font_batch` encendido). Si en PC no sale, probar en Android propio (APK de `DbrLauncher-android`) con cada
   renderer.
+- 2026-12-20: B2 empezado. Pasos nuevos `pasos/DbrMenuPlugin-fuente.yaml` de dbr-test (hub del menú ESC antes y
+  después de dos F3+T reales). Comando:
+  `DBR_TEST_CLIENTE_JVM='-Ddbro.gpu.fakeVram=200' python dbrtest.py iterar DbrMenuPlugin --pasos '^fu-'`.
+  `font_batch` ya viene encendido por defecto.
+- 2026-12-20: B2 sin reproducir. Tres pasos en verde y capturas revisadas por un subagente: el texto del hub se ve
+  igual antes y después de dos F3+T, con `texture_cap` a 1024 y `font_batch` encendido. Notas:
+  - El cliente de prueba copia `texture_max=4` (sin tope) de la config del launcher local. Hay que forzarlo con
+    `DBR_TEST_CONFIG_FIJA="dbroptimizer/video.cfg:texture_max=2"`.
+  - Cambiar `DBR_TEST_CONFIG_FIJA` no relanzó el cliente reusado, aunque la skill dice que sí. Hizo falta
+    `dbrtest.py parar`. Es un posible bug de dbr-test.
+  - `texture_max_excepciones` ya excluye `minecraft:textures/font/`, así que el tope no toca `ascii.png`.
+  - Faltan en PC: el cambio de idioma desde `MenuPrefs`, la Unicode forzada y el cambio de `texture_max` en
+    caliente.
+- 2026-12-20: B2 cerrado sin reproducir. dbr-test tiene un paso nuevo, `gui: 'ajuste:<clave>=<valor>'`
+  (`Harness.ajuste` del cliente-mod), con tres ajustes: `idioma` llama a `MenuPrefs.cambiarIdioma`, `unicode`
+  hace lo del botón vanilla y `texture_max` llama a `VideoConfig.TEXTURE_MAX.setInt`. Los 15 pasos `fu-` pasan:
+  2 F3+T, idioma en y es, Unicode forzada, y `texture_max` a 512 y vuelta a 1024. El log trae las 9 recargas.
+  Un subagente revisó las 8 capturas: el texto se lee bien en todas y ninguna textura sale rota. Conclusión
+  (paso B4): es del renderer de Android (GL4ES, MobileGlues o Zink), no de la lógica de los mods.
 
 ## Siguiente paso
 Prueba a mano en este PC: Ajustes, compatibilidad "Siempre", Jugar. El juego debe abrir y el launcher debe cerrarse
 cuando Forge cargue. Después, merge a `main`, borrar la rama y release por tag con un build para el jugador del
-i3-2100. Fase B: empezar por B2 en una sesión nueva (`/clear`), leyendo este plan.
+i3-2100. Fase B: no se reproduce en PC por ningún camino. Sigue un Android propio (APK de `DbrLauncher-android`): abrir un
+menú de mod, cambiar el idioma y probar con cada renderer. Sospechoso principal: `font_batch` (vertex arrays
+intercalados).
