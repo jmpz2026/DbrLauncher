@@ -134,6 +134,10 @@
   Arreglo: en Android `font_batch` dibuja siempre con `glBegin/glEnd` (`Plataforma.esAndroid()`). Build
   standalone y JUnit en verde. Commit y push a `main` en DbrServerPack y en DbrLauncher.
 
+- 2026-12-20: pack 6.11.0 rehecho desde `82bb09ab` (`c772d5003a2b`). Instalado en TESTEO, en el cliente local
+  (`%APPDATA%/dbr-launcher/game/mods`) y en DBR-ASSETS experimental (`3fcb808`, Action del mirror en verde).
+  Preparado en `_deploy/2026-12-20-general-update-3` para prod, sin subir. Full y lite no se tocaron.
+
 ## Siguiente paso
-Publicar el jar combinado en DBR-ASSETS (`docs/claude/publicar-modpack.md` de DbrServerPack). Después, que el
-jugador de Android pruebe sin tocar nada. Si sigue roto, usar la guía de dos pruebas (renderer y `latest.log`).
+Subir a prod con el general update 3 (`_deploy/2026-12-20-general-update-3`), con full y lite a la vez. Después,
+que el jugador de Android pruebe sin tocar nada. Si sigue roto, usar la guía de dos pruebas (renderer y `latest.log`).
