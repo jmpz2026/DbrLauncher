@@ -433,10 +433,10 @@
       "url": "https://github.com/makamys/CoreTweaks/releases/download/0.3.3.2/CoreTweaks-1.7.10-0.3.3.2.jar"
     },
     {
-      "path": "mods/CustomNPC-Plus-6.6.0.jar",
-      "sha1": "16cbe50fbb63456b2ac5d2b1384b203a51d3c852",
-      "size": 25131963,
-      "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/experimental/mods/CustomNPC-Plus-6.6.0.jar"
+      "path": "mods/CustomNPC-Plus-6.11.0.jar",
+      "sha1": "47a784b55d33b301d3f82953cfe62548143b9f67",
+      "size": 25132464,
+      "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/experimental/mods/CustomNPC-Plus-6.11.0.jar"
     },
     {
       "path": "mods/DbrFrutas.jar",
@@ -505,10 +505,10 @@
       "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/experimental/mods/ninjinentities-1.2.7.4.jar"
     },
     {
-      "path": "mods/npcdbc-6.9.1.jar",
-      "sha1": "2c8874eb30526c2b0008660964498924a130c554",
-      "size": 4397269,
-      "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/experimental/mods/npcdbc-6.9.1.jar"
+      "path": "mods/npcdbc-6.11.0.jar",
+      "sha1": "cce8a2d5291388878fcb2eb552913dbc77a7f7bd",
+      "size": 4397446,
+      "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/experimental/mods/npcdbc-6.11.0.jar"
     },
     {
       "path": "options.txt",
