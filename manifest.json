@@ -445,10 +445,10 @@
       "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/mods/DbrFrutas.jar"
     },
     {
-      "path": "mods/DbrServerPack-6.15.0.jar",
-      "sha1": "45e4f5f7473dfdd47d21fd8241ccdfcf4608d8c7",
-      "size": 61033135,
-      "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/mods/DbrServerPack-6.15.0.jar"
+      "path": "mods/DbrServerPack-6.16.0.jar",
+      "sha1": "d4c6057f0761b7663e73477ab1466c95d72c0a47",
+      "size": 61055790,
+      "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/mods/DbrServerPack-6.16.0.jar"
     },
     {
       "path": "mods/dbsparking-1.0.jar",
@@ -505,10 +505,10 @@
       "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/mods/ninjinentities-1.2.7.4.jar"
     },
     {
-      "path": "mods/npcdbc-6.13.0.jar",
-      "sha1": "1d259c18705a307991680adb95fb7331c180f394",
-      "size": 4414201,
-      "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/mods/npcdbc-6.13.0.jar"
+      "path": "mods/npcdbc-6.16.0.jar",
+      "sha1": "14de8a8a8967589db85edd83fe57074f190b5807",
+      "size": 4414376,
+      "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/mods/npcdbc-6.16.0.jar"
     },
     {
       "path": "options.txt",
