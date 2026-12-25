@@ -19,3 +19,8 @@
 ## Bitácora
 
 - 2026-12-25: diagnóstico y plan aprobado. Paso 1 hecho: 7/7 URL con el SHA-1 esperado y `check-manifests.mjs` OK.
+- 2026-12-25: pasos 2 y 3 hechos. `assets` 93766f3: Action "Mirror de assets" OK, los 3 manifests publicados (R2 y raw) apuntan a `mediafilez` y los 5 jars bajan con el SHA-1 correcto. El workflow diario corrió a mano en `main` sin errores.
+
+## Próximo paso
+
+Plan cerrado, a falta de que eze_o_furuya confirme que ya puede jugar.
