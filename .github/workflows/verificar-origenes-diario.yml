@@ -1,0 +1,27 @@
+name: Verificar origenes oficiales (diario)
+
+# Los mods de terceros no están en nuestros mirrors: si CurseForge o GitHub dejan de servir uno,
+# las instalaciones nuevas fallan con 404. El 2026-12-25 edge.forgecdn.net cayó y avisó un jugador.
+# Vive en main porque GitHub solo ejecuta los `schedule` de la rama por defecto; los datos y el
+# script están en la rama assets.
+on:
+  schedule:
+    - cron: '17 11 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: assets
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Urls oficiales con el sha1 esperado
+        run: node tools/aplicar-origenes.mjs --verificar
