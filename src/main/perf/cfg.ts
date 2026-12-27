@@ -17,8 +17,7 @@ import { getGameDir } from '../sync/paths'
  */
 const CAT = 'rendimiento'
 
-const perfCfgPath = (): string =>
-  join(getGameDir(), 'config', 'dbrcore', 'rendimiento.cfg')
+const perfCfgPath = (): string => join(getGameDir(), 'config', 'dbrcore', 'rendimiento.cfg')
 
 function read(): string {
   try {

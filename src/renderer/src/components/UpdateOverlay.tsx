@@ -36,7 +36,12 @@ export default function UpdateOverlay(): JSX.Element | null {
   }
 
   return (
-    <div role="alertdialog" aria-modal="true" aria-label={tr('update.titulo')} className="fixed inset-0 z-[100] grid place-items-center bg-bg">
+    <div
+      role="alertdialog"
+      aria-modal="true"
+      aria-label={tr('update.titulo')}
+      className="fixed inset-0 z-[100] grid place-items-center bg-bg"
+    >
       <div className="flex w-full max-w-md flex-col items-center gap-6 px-8">
         <img src={logo} alt="" className="h-16 w-16 object-contain [image-rendering:auto]" />
         <div className="text-center">
@@ -56,11 +61,7 @@ export default function UpdateOverlay(): JSX.Element | null {
             <Btn variant="primary" size="md" onClick={install} disabled={installing}>
               {installing ? tr('comun.instalando') : failed ? tr('update.reintentar') : tr('update.ahora')}
             </Btn>
-            <p className="text-center text-xs text-muted">
-              {failed
-                ? tr('update.fallo')
-                : tr('update.password')}
-            </p>
+            <p className="text-center text-xs text-muted">{failed ? tr('update.fallo') : tr('update.password')}</p>
           </div>
         )}
       </div>

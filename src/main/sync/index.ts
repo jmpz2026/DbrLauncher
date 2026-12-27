@@ -8,7 +8,6 @@ import { errMsg } from '../errors'
 import { isAbortError } from '../http'
 import { langInicial } from '../idioma'
 
-
 /** URL del manifest según la variante elegida en ajustes (todas comparten Forge/MC). */
 function manifestUrlForVariant(): string {
   switch (loadSettings().modpackVariant) {

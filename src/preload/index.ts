@@ -28,8 +28,7 @@ const api = {
 
   auth: {
     get: (): Promise<Account | null> => ipcRenderer.invoke('auth:get'),
-    loginPirata: (username: string): Promise<AuthResult> =>
-      ipcRenderer.invoke('auth:login-pirata', username),
+    loginPirata: (username: string): Promise<AuthResult> => ipcRenderer.invoke('auth:login-pirata', username),
     loginPremium: (): Promise<AuthResult> => ipcRenderer.invoke('auth:login-premium'),
     cancelPremium: (): Promise<void> => ipcRenderer.invoke('auth:cancel-premium'),
     logout: (): Promise<void> => ipcRenderer.invoke('auth:logout'),
@@ -63,8 +62,7 @@ const api = {
   settings: {
     get: (): Promise<LauncherSettings> => ipcRenderer.invoke('settings:get'),
     limits: (): Promise<RamLimits> => ipcRenderer.invoke('settings:limits'),
-    set: (patch: Partial<LauncherSettings>): Promise<LauncherSettings> =>
-      ipcRenderer.invoke('settings:set', patch)
+    set: (patch: Partial<LauncherSettings>): Promise<LauncherSettings> => ipcRenderer.invoke('settings:set', patch)
   },
 
   status: {

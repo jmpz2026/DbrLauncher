@@ -9,11 +9,7 @@ export function safeJoin(base: string, rel: string): string {
 }
 
 /** Corre `task` sobre `items` con un pool acotado de workers. Preserva el orden de entrada. */
-export async function pool<T>(
-  items: T[],
-  limit: number,
-  task: (item: T, i: number) => Promise<void>
-): Promise<void> {
+export async function pool<T>(items: T[], limit: number, task: (item: T, i: number) => Promise<void>): Promise<void> {
   let next = 0
   const worker = async (): Promise<void> => {
     while (next < items.length) {

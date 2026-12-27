@@ -62,11 +62,7 @@ export async function runSync(opts: SyncOptions, onProgress: OnProgress): Promis
     const dest = safeJoin(gameDir, f.path)
     let needs = true
     if (existsSync(dest)) {
-      needs = f.once
-        ? reseed
-        : f.sha1
-          ? (await sha1FileCached(dest)) !== f.sha1.toLowerCase()
-          : false
+      needs = f.once ? reseed : f.sha1 ? (await sha1FileCached(dest)) !== f.sha1.toLowerCase() : false
     }
     needed[i] = needs
     onProgress({ phase: 'check', file: f.path, done: ++checked, total: checkTotal })
@@ -163,11 +159,18 @@ export async function runSync(opts: SyncOptions, onProgress: OnProgress): Promis
       if (f.sha1 && (f.size ?? 0) >= PATCH_MIN_SIZE && /\.jar$/i.test(f.path)) {
         const key = modKey(f.path)
         const candidates = [dest, ...toDelete.filter((p) => modKey(p) === key).map((p) => safeJoin(gameDir, p))]
-        const patched = await tryPatch(dest, f.sha1.toLowerCase(), candidates, bases, (n, t) => {
-          if (t > 0) expect(f.path, t)
-          received.set(f.path, n)
-          emit()
-        }, signal)
+        const patched = await tryPatch(
+          dest,
+          f.sha1.toLowerCase(),
+          candidates,
+          bases,
+          (n, t) => {
+            if (t > 0) expect(f.path, t)
+            received.set(f.path, n)
+            emit()
+          },
+          signal
+        )
         if (patched) {
           received.set(f.path, expected.get(f.path) ?? 0)
           return
@@ -222,9 +225,7 @@ export async function runSync(opts: SyncOptions, onProgress: OnProgress): Promis
   flushHashCache()
   if (pending.length) {
     // Lanzar con el mod viejo todavía en la carpeta rompe el arranque: mejor parar aquí.
-    throw new Error(
-      `No se pudo borrar ${pending.join(', ')}. Cierra Minecraft si sigue abierto y vuelve a intentarlo.`
-    )
+    throw new Error(`No se pudo borrar ${pending.join(', ')}. Cierra Minecraft si sigue abierto y vuelve a intentarlo.`)
   }
   onProgress({ phase: 'done', file: '', done: total, total })
   return { updated: toDownload.length, removed: toDelete.length, version: manifest.version }

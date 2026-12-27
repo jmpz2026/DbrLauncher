@@ -437,7 +437,10 @@ function TecladoPantalla({
     >
       <div className="mc-panel flex flex-col gap-2 p-3">
         {etiqueta && <p className="text-[12px] text-muted">{etiqueta}</p>}
-        <div className="mc-inset flex h-9 items-center overflow-hidden whitespace-pre px-3 text-text" style={{ width: ancho * UNIDAD }}>
+        <div
+          className="mc-inset flex h-9 items-center overflow-hidden whitespace-pre px-3 text-text"
+          style={{ width: ancho * UNIDAD }}
+        >
           <span>{mostrar.slice(0, cursor)}</span>
           <span className="animate-blink -mx-[1px] inline-block h-5 w-[2px] bg-gold" />
           <span>{mostrar.slice(cursor)}</span>
@@ -480,4 +483,3 @@ function TecladoPantalla({
     </div>
   )
 }
-

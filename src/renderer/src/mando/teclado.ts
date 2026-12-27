@@ -19,7 +19,10 @@ function armar(def: string[][]): Tecla[][] {
   return def.map((fila) => {
     let x = 0
     return fila.map((k) => {
-      const [valor, ancho] = k.length > 2 && k.lastIndexOf(':') > 0 ? [k.slice(0, k.lastIndexOf(':')), Number(k.slice(k.lastIndexOf(':') + 1))] : [k, 1]
+      const [valor, ancho] =
+        k.length > 2 && k.lastIndexOf(':') > 0
+          ? [k.slice(0, k.lastIndexOf(':')), Number(k.slice(k.lastIndexOf(':') + 1))]
+          : [k, 1]
       const t = { valor, x, w: ancho }
       x += ancho
       return t

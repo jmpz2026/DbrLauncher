@@ -37,9 +37,7 @@ export function registerUpdater(getWindow: () => BrowserWindow | null): void {
   autoUpdater.on('checking-for-update', () => send({ state: 'checking' }))
   autoUpdater.on('update-available', (info) => send({ state: 'available', version: info.version }))
   autoUpdater.on('update-not-available', () => send({ state: 'none' }))
-  autoUpdater.on('download-progress', (p) =>
-    send({ state: 'downloading', percent: Math.round(p.percent) })
-  )
+  autoUpdater.on('download-progress', (p) => send({ state: 'downloading', percent: Math.round(p.percent) }))
   let downloaded = false
   autoUpdater.on('update-downloaded', (info) => {
     downloaded = true

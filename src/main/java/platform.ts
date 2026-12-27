@@ -14,8 +14,7 @@ export function currentPlatform(): JrePlatform {
   const os: JrePlatform['os'] =
     process.platform === 'win32' ? 'windows' : process.platform === 'darwin' ? 'mac' : 'linux'
 
-  const arch: JrePlatform['arch'] =
-    os === 'linux' && process.arch === 'arm64' ? 'aarch64' : 'x64'
+  const arch: JrePlatform['arch'] = os === 'linux' && process.arch === 'arm64' ? 'aarch64' : 'x64'
 
   return { os, arch, ext: os === 'windows' ? 'zip' : 'tar.gz' }
 }

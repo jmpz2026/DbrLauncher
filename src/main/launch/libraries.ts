@@ -28,7 +28,6 @@ export async function installLibraries(
   let done = 0
 
   await pool(applicable, CONCURRENCY, async (lib, i) => {
-
     // Natives: descargar el jar del classifier y extraerlo al nativesDir.
     const native = resolveNative(lib)
     if (native) {

@@ -40,7 +40,15 @@ function zip(entradas: [nombre: string, datos: string, metodo?: number][]): stri
 
 test('extrae comprimido y guardado, crea carpetas y respeta exclude', async () => {
   const out = join(dir, 'bien')
-  await extractZip(zip([['a/b.txt', 'hola'], ['c.txt', 'crudo', 0], ['META-INF/X', 'no']]), out, ['META-INF/'])
+  await extractZip(
+    zip([
+      ['a/b.txt', 'hola'],
+      ['c.txt', 'crudo', 0],
+      ['META-INF/X', 'no']
+    ]),
+    out,
+    ['META-INF/']
+  )
   expect(readFileSync(join(out, 'a/b.txt'), 'utf8')).toBe('hola')
   expect(readFileSync(join(out, 'c.txt'), 'utf8')).toBe('crudo')
   expect(existsSync(join(out, 'META-INF'))).toBe(false)

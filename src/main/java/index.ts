@@ -57,9 +57,7 @@ async function install(onProgress: (p: JavaProgress) => void): Promise<JavaInfo>
  * - Gestionado: javaw.exe, o javaw-compat.exe si `compatIntel` lo pide (ver compat.ts).
  * Si el Java manual ya no existe, error claro: no se vuelve en silencio al gestionado.
  */
-export async function javaParaLanzar(
-  onProgress: (p: JavaProgress) => void
-): Promise<{ exe: string; compat: boolean }> {
+export async function javaParaLanzar(onProgress: (p: JavaProgress) => void): Promise<{ exe: string; compat: boolean }> {
   const s = loadSettings()
   if (s.javaPersonalizado) {
     if (!existsSync(s.javaPersonalizado)) {

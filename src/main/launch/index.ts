@@ -92,10 +92,7 @@ async function prepare(onProgress: OnProgress): Promise<Prepared> {
  * Prepara todo y lanza el juego. Resuelve cuando el juego abrió su ventana (true) o cuando
  * salió antes de abrirla (false: crash al arrancar).
  */
-export async function launch(
-  onProgress: OnProgress,
-  onStatus: (s: LaunchStatus) => void
-): Promise<boolean> {
+export async function launch(onProgress: OnProgress, onStatus: (s: LaunchStatus) => void): Promise<boolean> {
   const account = loadAccount()
   if (!account) throw new Error(tr('err.sin_sesion'))
 
@@ -176,10 +173,7 @@ export async function launch(
 
   // No resolver (y que el launcher se cierre) hasta que el juego pase la creación de la ventana:
   // un crash de OpenGL al arrancar ("Pixel format not accelerated") se vería solo en el log.
-  return Promise.race([
-    salida.then(() => false),
-    ventanaCreada(join(gameDir, 'launcher-game.log')).then(() => true)
-  ])
+  return Promise.race([salida.then(() => false), ventanaCreada(join(gameDir, 'launcher-game.log')).then(() => true)])
 }
 
 /**

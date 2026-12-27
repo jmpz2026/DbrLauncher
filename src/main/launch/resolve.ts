@@ -37,9 +37,7 @@ export function nativeClassifier(
 /** Convierte un nombre maven (group:artifact:version[:classifier]) en ruta relativa de jar. */
 export function mavenToPath(name: string): string {
   const [group, artifact, version, classifier] = name.split(':')
-  const file = classifier
-    ? `${artifact}-${version}-${classifier}.jar`
-    : `${artifact}-${version}.jar`
+  const file = classifier ? `${artifact}-${version}-${classifier}.jar` : `${artifact}-${version}.jar`
   return `${group.replace(/\./g, '/')}/${artifact}/${version}/${file}`
 }
 

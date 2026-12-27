@@ -75,7 +75,8 @@ function Loading(): JSX.Element {
   return (
     <div className="grid h-full place-items-center">
       <p role="status" className="text-sm text-muted">
-        {tr('comun.cargando')}<span className="animate-blink">_</span>
+        {tr('comun.cargando')}
+        <span className="animate-blink">_</span>
       </p>
     </div>
   )

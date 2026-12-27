@@ -397,10 +397,7 @@ export const useStore = create<State>((set, get) => ({
   totalRamGb: 0,
   loadSettings: async () => {
     if (!window.dbr?.settings) return
-    const [s, limits] = await Promise.all([
-      window.dbr.settings.get(),
-      window.dbr.settings.limits()
-    ])
+    const [s, limits] = await Promise.all([window.dbr.settings.get(), window.dbr.settings.limits()])
     set({ ...fromSettings(s), maxRamGb: limits.maxGb, totalRamGb: limits.totalGb })
   },
   setSetting: async (patch) => {

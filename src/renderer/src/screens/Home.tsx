@@ -48,14 +48,7 @@ export default function Home(): JSX.Element {
             data-mando-inicio
             className="mc-btn-primary mc-btn-play flex items-center gap-3 px-16 py-5 font-pixel text-2xl font-bold uppercase tracking-[0.18em]"
           >
-            <svg
-              aria-hidden
-              width="18"
-              height="18"
-              viewBox="0 0 12 12"
-              shapeRendering="crispEdges"
-              fill="currentColor"
-            >
+            <svg aria-hidden width="18" height="18" viewBox="0 0 12 12" shapeRendering="crispEdges" fill="currentColor">
               <path d="M2 1h2v10H2zM4 2h2v8H4zM6 3h2v6H6zM8 4h2v4H8z" />
             </svg>
             {label}
@@ -110,7 +103,10 @@ function StatusArea({ ram }: { ram: number }): JSX.Element {
     // se puede reintentar con javaw-compat.exe; si ya se probó, o el Java es del jugador, no.
     const puedeCompat = !crashConCompat && !javaPersonalizado
     return (
-      <div role="alert" className="mc-panel mt-1 flex max-w-lg flex-col items-center gap-2 !border-error px-5 py-3 text-center">
+      <div
+        role="alert"
+        className="mc-panel mt-1 flex max-w-lg flex-col items-center gap-2 !border-error px-5 py-3 text-center"
+      >
         <p className="text-sm text-error">{tr('home.crash_pixel')}</p>
         <p className="text-[13px] leading-relaxed text-muted">
           {puedeCompat ? tr('home.crash_pixel_compat') : tr('home.crash_pixel_sin_salida')}
@@ -126,7 +122,10 @@ function StatusArea({ ram }: { ram: number }): JSX.Element {
 
   if (lastCrash && !gameRunning) {
     return (
-      <div role="alert" className="mc-panel mt-1 flex max-w-lg flex-col items-center gap-2 !border-error px-5 py-3 text-center">
+      <div
+        role="alert"
+        className="mc-panel mt-1 flex max-w-lg flex-col items-center gap-2 !border-error px-5 py-3 text-center"
+      >
         <p className="text-sm text-error">{tr('home.crash')}</p>
         <div className="flex gap-3">
           <Btn onClick={() => void openLog()}>{tr('home.ver_log')}</Btn>
@@ -289,11 +288,7 @@ function ServerChip(): JSX.Element {
 
   if (pinging && !status) return <Chip>{tr('home.servidor')}</Chip>
   if (status?.online) {
-    return (
-      <Chip tone="ok">
-        {tr('home.en_linea', { players: status.players ?? 0, max: status.max ?? 0 })}
-      </Chip>
-    )
+    return <Chip tone="ok">{tr('home.en_linea', { players: status.players ?? 0, max: status.max ?? 0 })}</Chip>
   }
   return <Chip>{tr('home.servidor_offline')}</Chip>
 }

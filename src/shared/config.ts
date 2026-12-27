@@ -21,8 +21,7 @@ export const CONFIG = {
   manifestUrlLite: 'https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/manifest-lite.json',
   // Variante experimental (mods en pruebas, no apta para el servidor): mismo esquema que lite,
   // jars en la subcarpeta experimental/.
-  manifestUrlExperimental:
-    'https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/manifest-experimental.json',
+  manifestUrlExperimental: 'https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/manifest-experimental.json',
   // Fuentes de cada archivo del modpack por contenido (`<base><sha1>`, y los parches
   // `<base><sha1viejo>-<sha1nuevo>.dbrpatch`), en orden. raw (la `url` del manifest) va al final.
   // 1) Worker de Cloudflare sobre R2: fuera de GitHub, así un límite o bloqueo de GitHub a la IP
@@ -81,9 +80,7 @@ export interface AuthProvider {
   rpsPrefix: string
 }
 
-export const authProvider = (id: AuthProviderId = CONFIG.auth.provider): AuthProvider =>
-  CONFIG.auth.providers[id]
+export const authProvider = (id: AuthProviderId = CONFIG.auth.provider): AuthProvider => CONFIG.auth.providers[id]
 
 // True cuando el login premium está activado.
 export const isPremiumEnabled = (): boolean => CONFIG.auth.premiumEnabled
-

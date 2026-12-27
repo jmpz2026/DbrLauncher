@@ -289,7 +289,9 @@ function ModpackPanel(): JSX.Element {
             className={`${btnClass({ size: 'md', on: variant === o.id })} flex-1 py-3 text-left`}
           >
             <span className="block text-sm font-semibold">{o.label}</span>
-            <span className={`mt-0.5 block text-[13px] font-normal ${variant === o.id ? 'text-white/85' : 'text-[#d2cbbd]'}`}>
+            <span
+              className={`mt-0.5 block text-[13px] font-normal ${variant === o.id ? 'text-white/85' : 'text-[#d2cbbd]'}`}
+            >
               {o.desc}
             </span>
           </button>

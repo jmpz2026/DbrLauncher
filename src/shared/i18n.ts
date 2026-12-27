@@ -62,7 +62,11 @@ const T = {
   'titulo.salir': { es: 'Salir', en: 'Log out', pt: 'Sair' },
   'titulo.cerrar_sesion': { es: 'Cerrar sesión', en: 'Log out', pt: 'Encerrar sessão' },
   'titulo.minimizar': { es: 'Minimizar', en: 'Minimize', pt: 'Minimizar' },
-  'titulo.idioma': { es: 'Idioma del launcher y del juego', en: 'Launcher and game language', pt: 'Idioma do launcher e do jogo' },
+  'titulo.idioma': {
+    es: 'Idioma del launcher y del juego',
+    en: 'Launcher and game language',
+    pt: 'Idioma do launcher e do jogo'
+  },
   'nav.jugar': { es: 'Jugar', en: 'Play', pt: 'Jogar' },
   'nav.ajustes': { es: 'Ajustes', en: 'Settings', pt: 'Ajustes' },
   'nav.carpeta': { es: 'Carpeta', en: 'Folder', pt: 'Pasta' },
@@ -179,7 +183,11 @@ const T = {
     en: 'Downloading {file}{others} — {done}/{total}',
     pt: 'Baixando {file}{others} — {done}/{total}'
   },
-  'sync.descargando': { es: 'Descargando — {done}/{total}', en: 'Downloading — {done}/{total}', pt: 'Baixando — {done}/{total}' },
+  'sync.descargando': {
+    es: 'Descargando — {done}/{total}',
+    en: 'Downloading — {done}/{total}',
+    pt: 'Baixando — {done}/{total}'
+  },
   'sync.bloqueado': {
     es: 'Tu conexión fue limitada. Reintentando en {s} s…',
     en: 'Your connection was rate-limited. Retrying in {s} s…',
@@ -268,9 +276,17 @@ const T = {
   'ajustes.ver_ultimo_log': { es: 'Ver último log', en: 'View last log', pt: 'Ver último log' },
   'ajustes.modpack': { es: 'Versión del modpack', en: 'Modpack version', pt: 'Versão do modpack' },
   'ajustes.full': { es: 'Completo', en: 'Full', pt: 'Completo' },
-  'ajustes.full_desc': { es: 'Todos los mods (recomendado)', en: 'All mods (recommended)', pt: 'Todos os mods (recomendado)' },
+  'ajustes.full_desc': {
+    es: 'Todos los mods (recomendado)',
+    en: 'All mods (recommended)',
+    pt: 'Todos os mods (recomendado)'
+  },
   'ajustes.lite': { es: 'Lite', en: 'Lite', pt: 'Lite' },
-  'ajustes.lite_desc': { es: 'Menos mods, para equipos justos', en: 'Fewer mods, for low-end computers', pt: 'Menos mods, para computadores mais fracos' },
+  'ajustes.lite_desc': {
+    es: 'Menos mods, para equipos justos',
+    en: 'Fewer mods, for low-end computers',
+    pt: 'Menos mods, para computadores mais fracos'
+  },
   'ajustes.experimental': { es: 'Experimental', en: 'Experimental', pt: 'Experimental' },
   'ajustes.experimental_desc': {
     es: 'Mods en pruebas, no para el servidor',
@@ -305,7 +321,11 @@ const T = {
   },
   'ajustes.si_aplicar': { es: 'Sí, aplicarla', en: 'Yes, apply it', pt: 'Sim, aplicar' },
   'ajustes.conservar': { es: 'Conservar la mía', en: 'Keep mine', pt: 'Manter a minha' },
-  'ajustes.autosync': { es: 'Actualización automática de mods', en: 'Automatic mod updates', pt: 'Atualização automática dos mods' },
+  'ajustes.autosync': {
+    es: 'Actualización automática de mods',
+    en: 'Automatic mod updates',
+    pt: 'Atualização automática dos mods'
+  },
   'ajustes.autosync_on': {
     es: 'Al dar Jugar se descargan e instalan los últimos mods del servidor.',
     en: 'When you press Play, the latest server mods are downloaded and installed.',
@@ -379,14 +399,18 @@ const T = {
 
   // Visor de log
   'log.titulo': { es: 'Log del juego', en: 'Game log', pt: 'Log do jogo' },
-  'log.vacio': { es: 'No hay log del último arranque.', en: 'There is no log from the last launch.', pt: 'Não há log da última abertura.' },
+  'log.vacio': {
+    es: 'No hay log del último arranque.',
+    en: 'There is no log from the last launch.',
+    pt: 'Não há log da última abertura.'
+  },
   'log.abrir_carpeta': { es: 'Abrir carpeta', en: 'Open folder', pt: 'Abrir pasta' },
 
   // Propuesta de Lite
   'lite.titulo': { es: 'Tu equipo parece justo', en: 'Your computer seems low-end', pt: 'Seu computador parece fraco' },
   'lite.texto': {
     es: '¿Pasar a la versión Lite? Usa ajustes gráficos más ligeros y activa el modo ligero del juego, así irá más fluido. Aplica su configuración recomendada (opciones gráficas y ajustes de mods). Puedes volver a Completo cuando quieras desde Ajustes.',
-    en: 'Switch to the Lite version? It uses lighter graphics settings and turns on the game\'s light mode, so it runs smoother. It applies its recommended settings (graphics options and mod settings). You can go back to Full whenever you want from Settings.',
+    en: "Switch to the Lite version? It uses lighter graphics settings and turns on the game's light mode, so it runs smoother. It applies its recommended settings (graphics options and mod settings). You can go back to Full whenever you want from Settings.",
     pt: 'Mudar para a versão Lite? Ela usa ajustes gráficos mais leves e ativa o modo leve do jogo, assim fica mais fluido. Aplica a configuração recomendada dela (opções gráficas e ajustes dos mods). Você pode voltar para Completo quando quiser em Ajustes.'
   },
   'lite.pasar': { es: 'Pasar a Lite', en: 'Switch to Lite', pt: 'Mudar para Lite' },
@@ -430,7 +454,11 @@ const T = {
   'fuse.instalar': { es: 'Instalar ahora', en: 'Install now', pt: 'Instalar agora' },
   'fuse.no_instalada': { es: 'No se pudo instalar', en: 'Could not install', pt: 'Não foi possível instalar' },
   'fuse.solo_linux': { es: 'Solo disponible en Linux', en: 'Only available on Linux', pt: 'Disponível só no Linux' },
-  'fuse.distro': { es: 'Distribución no reconocida', en: 'Unrecognized distribution', pt: 'Distribuição não reconhecida' },
+  'fuse.distro': {
+    es: 'Distribución no reconocida',
+    en: 'Unrecognized distribution',
+    pt: 'Distribuição não reconhecida'
+  },
 
   // Errores de main
   'err.nombre': {
@@ -443,9 +471,21 @@ const T = {
     en: 'Could not start the Microsoft login: {detalle}',
     pt: 'Não foi possível iniciar o login da Microsoft: {detalle}'
   },
-  'err.ms_cancelado': { es: 'Autorización cancelada en Microsoft.', en: 'Authorization cancelled on Microsoft.', pt: 'Autorização cancelada na Microsoft.' },
-  'err.ms_expiro': { es: 'El código expiró. Intenta de nuevo.', en: 'The code expired. Try again.', pt: 'O código expirou. Tente de novo.' },
-  'err.ms_error': { es: 'Error de Microsoft: {detalle}', en: 'Microsoft error: {detalle}', pt: 'Erro da Microsoft: {detalle}' },
+  'err.ms_cancelado': {
+    es: 'Autorización cancelada en Microsoft.',
+    en: 'Authorization cancelled on Microsoft.',
+    pt: 'Autorização cancelada na Microsoft.'
+  },
+  'err.ms_expiro': {
+    es: 'El código expiró. Intenta de nuevo.',
+    en: 'The code expired. Try again.',
+    pt: 'O código expirou. Tente de novo.'
+  },
+  'err.ms_error': {
+    es: 'Error de Microsoft: {detalle}',
+    en: 'Microsoft error: {detalle}',
+    pt: 'Erro da Microsoft: {detalle}'
+  },
   'err.ms_ventana_cerrada': {
     es: 'Se cerró la ventana de Microsoft antes de terminar. Intenta de nuevo.',
     en: 'The Microsoft window was closed before finishing. Try again.',
@@ -471,7 +511,11 @@ const T = {
     en: 'Could not renew your Microsoft session because of a connection problem: {detalle}',
     pt: 'Não foi possível renovar sua sessão da Microsoft por um problema de conexão: {detalle}'
   },
-  'err.xbox': { es: 'Fallo al autenticar con Xbox Live.', en: 'Xbox Live authentication failed.', pt: 'Falha ao autenticar no Xbox Live.' },
+  'err.xbox': {
+    es: 'Fallo al autenticar con Xbox Live.',
+    en: 'Xbox Live authentication failed.',
+    pt: 'Falha ao autenticar no Xbox Live.'
+  },
   'err.xbox_sin_perfil': {
     es: 'Esta cuenta Microsoft no tiene un perfil de Xbox. Crea uno en xbox.com.',
     en: 'This Microsoft account has no Xbox profile. Create one at xbox.com.',
@@ -492,7 +536,11 @@ const T = {
     en: 'Child account: it must be added to a Family to use Xbox Live.',
     pt: 'Conta de menor: precisa ser adicionada a uma Família para usar o Xbox Live.'
   },
-  'err.xsts': { es: 'Fallo de autorización XSTS con Xbox Live.', en: 'Xbox Live XSTS authorization failed.', pt: 'Falha de autorização XSTS no Xbox Live.' },
+  'err.xsts': {
+    es: 'Fallo de autorización XSTS con Xbox Live.',
+    en: 'Xbox Live XSTS authorization failed.',
+    pt: 'Falha de autorização XSTS no Xbox Live.'
+  },
   'err.mc_login': {
     es: 'Fallo al iniciar sesión en los servicios de Minecraft.',
     en: 'Failed to log in to the Minecraft services.',
@@ -508,9 +556,17 @@ const T = {
     en: 'Could not get the Minecraft profile.',
     pt: 'Não foi possível obter o perfil do Minecraft.'
   },
-  'err.lanzando': { es: 'El juego ya se está iniciando.', en: 'The game is already starting.', pt: 'O jogo já está iniciando.' },
+  'err.lanzando': {
+    es: 'El juego ya se está iniciando.',
+    en: 'The game is already starting.',
+    pt: 'O jogo já está iniciando.'
+  },
   'err.sin_sesion': { es: 'No hay sesión iniciada.', en: 'You are not logged in.', pt: 'Você não está logado.' },
-  'err.java_descarga': { es: 'Descarga de Java falló ({status}).', en: 'Java download failed ({status}).', pt: 'O download do Java falhou ({status}).' },
+  'err.java_descarga': {
+    es: 'Descarga de Java falló ({status}).',
+    en: 'Java download failed ({status}).',
+    pt: 'O download do Java falhou ({status}).'
+  },
   'err.java_no_8': {
     es: 'Este Java no es Java 8: {detalle}',
     en: 'This Java is not Java 8: {detalle}',
@@ -526,21 +582,37 @@ const T = {
     en: 'Pick the java.exe or javaw.exe file inside the Java 8 bin folder.',
     pt: 'Escolha o arquivo java.exe ou javaw.exe dentro da pasta bin do Java 8.'
   },
-  'err.java_iniciar': { es: 'No se pudo iniciar java: {detalle}', en: 'Could not start java: {detalle}', pt: 'Não foi possível iniciar o java: {detalle}' },
+  'err.java_iniciar': {
+    es: 'No se pudo iniciar java: {detalle}',
+    en: 'Could not start java: {detalle}',
+    pt: 'Não foi possível iniciar o java: {detalle}'
+  },
   'err.manifest': {
     es: 'No se pudo descargar el manifest ({status}).',
     en: 'Could not download the manifest ({status}).',
     pt: 'Não foi possível baixar o manifest ({status}).'
   },
-  'err.descarga': { es: 'Descarga falló ({status}): {url}', en: 'Download failed ({status}): {url}', pt: 'O download falhou ({status}): {url}' },
+  'err.descarga': {
+    es: 'Descarga falló ({status}): {url}',
+    en: 'Download failed ({status}): {url}',
+    pt: 'O download falhou ({status}): {url}'
+  },
   'err.bloqueado': {
     es: 'Tu conexión fue bloqueada temporalmente ({status}). Espera unos minutos, desactiva la VPN o el proxy, o el escaneo HTTPS del antivirus, y vuelve a intentar. Detalle: {detalle}',
     en: 'Your connection was temporarily blocked ({status}). Wait a few minutes, turn off your VPN or proxy, or your antivirus HTTPS scanning, and try again. Details: {detalle}',
     pt: 'Sua conexão foi bloqueada temporariamente ({status}). Espere alguns minutos, desative a VPN ou o proxy, ou a verificação HTTPS do antivírus, e tente de novo. Detalhe: {detalle}'
   },
-  'err.conectar': { es: 'No se pudo conectar con {host}: {detalle}', en: 'Could not connect to {host}: {detalle}', pt: 'Não foi possível conectar a {host}: {detalle}' },
+  'err.conectar': {
+    es: 'No se pudo conectar con {host}: {detalle}',
+    en: 'Could not connect to {host}: {detalle}',
+    pt: 'Não foi possível conectar a {host}: {detalle}'
+  },
   'err.ping_timeout': { es: 'Tiempo de espera agotado', en: 'Timed out', pt: 'Tempo esgotado' },
-  'err.ping_invalido': { es: 'Respuesta inválida del servidor', en: 'Invalid response from the server', pt: 'Resposta inválida do servidor' },
+  'err.ping_invalido': {
+    es: 'Respuesta inválida del servidor',
+    en: 'Invalid response from the server',
+    pt: 'Resposta inválida do servidor'
+  },
 
   // Pistas de errores de red (main/http.ts)
   'red.ERR_NAME_NOT_RESOLVED': {
@@ -548,13 +620,21 @@ const T = {
     en: 'DNS did not resolve the domain (your internet provider may be blocking it; try DNS 1.1.1.1)',
     pt: 'o DNS não resolveu o domínio (seu provedor de internet pode estar bloqueando; tente o DNS 1.1.1.1)'
   },
-  'red.ERR_INTERNET_DISCONNECTED': { es: 'no hay conexión a internet', en: 'there is no internet connection', pt: 'não há conexão com a internet' },
+  'red.ERR_INTERNET_DISCONNECTED': {
+    es: 'no hay conexión a internet',
+    en: 'there is no internet connection',
+    pt: 'não há conexão com a internet'
+  },
   'red.ERR_CONNECTION_TIMED_OUT': {
     es: 'la conexión expiró (red lenta o firewall)',
     en: 'the connection timed out (slow network or firewall)',
     pt: 'a conexão expirou (rede lenta ou firewall)'
   },
-  'red.ERR_CONNECTION_REFUSED': { es: 'el servidor rechazó la conexión', en: 'the server refused the connection', pt: 'o servidor recusou a conexão' },
+  'red.ERR_CONNECTION_REFUSED': {
+    es: 'el servidor rechazó la conexión',
+    en: 'the server refused the connection',
+    pt: 'o servidor recusou a conexão'
+  },
   'red.ERR_CONNECTION_RESET': {
     es: 'la conexión se cortó a mitad (firewall o antivirus)',
     en: 'the connection was cut halfway (firewall or antivirus)',

@@ -3,7 +3,6 @@ import { CONFIG } from '../../shared/config'
 import type { ServerStatus } from '../../shared/status'
 import { pingServer } from './ping'
 
-
 export function registerStatus(): void {
   // Primero el dominio; si no responde, la IP de respaldo.
   ipcMain.handle('status:ping', async (): Promise<ServerStatus> => {

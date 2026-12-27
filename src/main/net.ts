@@ -51,7 +51,13 @@ export async function ensureFile(
   // ahí la próxima vez, y no se tienen 47 MB en memoria por jar.
   if (sha1 && (opts.size ?? 0) >= RESUMABLE_MIN_SIZE) {
     const part = partFor(dest, sha1)
-    const res = await httpRequest(url, { onProgress, mirrors, toFile: part, signal: opts.signal, onBlocked: opts.onBlocked })
+    const res = await httpRequest(url, {
+      onProgress,
+      mirrors,
+      toFile: part,
+      signal: opts.signal,
+      onBlocked: opts.onBlocked
+    })
     if (!res.ok) throw downloadError(res, url)
     if ((await sha1File(part)) !== sha1.toLowerCase()) {
       rmSync(part, { force: true })

@@ -24,9 +24,7 @@ export default function TitleBar(): JSX.Element {
           <div className="mc-inset flex items-center gap-2 px-3 py-1.5">
             <span className={`h-2 w-2 ${isPremium ? 'bg-gold' : 'bg-muted'}`} aria-hidden />
             <span className="text-xs text-text">{account.username}</span>
-            <span className="text-[11px] text-muted">
-              {isPremium ? tr('login.premium') : tr('login.no_premium')}
-            </span>
+            <span className="text-[11px] text-muted">{isPremium ? tr('login.premium') : tr('login.no_premium')}</span>
           </div>
         )}
         {account && (

@@ -107,7 +107,13 @@ export default function Login(): JSX.Element {
             maxLength={16}
             className="mc-inset w-full px-3 py-2.5 text-text outline-none placeholder:text-muted/60"
           />
-          <Btn variant="primary" size="md" onClick={loginPirata} disabled={busy} className="w-full py-3 text-base font-bold">
+          <Btn
+            variant="primary"
+            size="md"
+            onClick={loginPirata}
+            disabled={busy}
+            className="w-full py-3 text-base font-bold"
+          >
             {tr('login.entrar')}
           </Btn>
         </section>

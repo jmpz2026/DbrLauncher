@@ -44,14 +44,16 @@ export default function FuseBanner(): JSX.Element | null {
   }
 
   return (
-    <div role="region" aria-label={tr('fuse.titulo')} className="fixed inset-x-0 bottom-0 z-[90] border-t-2 border-black bg-stone px-6 py-3">
+    <div
+      role="region"
+      aria-label={tr('fuse.titulo')}
+      className="fixed inset-x-0 bottom-0 z-[90] border-t-2 border-black bg-stone px-6 py-3"
+    >
       <div className="mx-auto flex max-w-3xl flex-col gap-2">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-sm font-semibold text-gold">{tr('fuse.titulo')}</p>
-            <p className="mt-0.5 text-[13px] text-muted">
-              {tr('fuse.texto')}
-            </p>
+            <p className="mt-0.5 text-[13px] text-muted">{tr('fuse.texto')}</p>
           </div>
           <Btn onClick={() => setDismissed(true)} className="shrink-0">
             {tr('comun.cerrar')}
@@ -75,7 +77,11 @@ export default function FuseBanner(): JSX.Element | null {
           </Btn>
         )}
 
-        {error && <p role="alert" className="text-[13px] text-error">{error}</p>}
+        {error && (
+          <p role="alert" className="text-[13px] text-error">
+            {error}
+          </p>
+        )}
       </div>
     </div>
   )

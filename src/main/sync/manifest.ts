@@ -60,7 +60,8 @@ export async function fetchManifest(url: string): Promise<Manifest> {
   const sha = m ? await headSha(m[1], m[2], m[3]) : null
   const branchBase = m ? m[0] : ''
   const pinnedBase = m && sha ? `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${sha}/` : ''
-  const pin = (u: string): string => (pinnedBase && u.startsWith(branchBase) ? pinnedBase + u.slice(branchBase.length) : u)
+  const pin = (u: string): string =>
+    pinnedBase && u.startsWith(branchBase) ? pinnedBase + u.slice(branchBase.length) : u
 
   const res = await httpRequest(pin(url))
   if (!res.ok) throw new Error(tr('err.manifest', { status: res.status }))

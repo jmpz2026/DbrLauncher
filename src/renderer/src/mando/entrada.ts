@@ -4,20 +4,7 @@
 // mando del juego (DbrCore core.mando).
 
 export type Boton =
-  | 'A'
-  | 'B'
-  | 'X'
-  | 'Y'
-  | 'LB'
-  | 'RB'
-  | 'LT'
-  | 'RT'
-  | 'BACK'
-  | 'START'
-  | 'ARRIBA'
-  | 'ABAJO'
-  | 'IZQUIERDA'
-  | 'DERECHA'
+  'A' | 'B' | 'X' | 'Y' | 'LB' | 'RB' | 'LT' | 'RT' | 'BACK' | 'START' | 'ARRIBA' | 'ABAJO' | 'IZQUIERDA' | 'DERECHA'
 
 export type Estilo = 'xbox' | 'ps'
 
@@ -106,7 +93,11 @@ export class Pulsaciones {
         this.desde.set(b, ahora)
         this.ultima.set(b, ahora)
         out.push(b)
-      } else if (REPITEN.has(b) && ahora - d >= ESPERA_REPETIR_MS && ahora - (this.ultima.get(b) ?? d) >= CADA_REPETIR_MS) {
+      } else if (
+        REPITEN.has(b) &&
+        ahora - d >= ESPERA_REPETIR_MS &&
+        ahora - (this.ultima.get(b) ?? d) >= CADA_REPETIR_MS
+      ) {
         this.ultima.set(b, ahora)
         out.push(b)
       }

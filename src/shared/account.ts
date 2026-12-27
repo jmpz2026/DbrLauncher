@@ -10,9 +10,7 @@ export interface Account {
 }
 
 // Resultado estándar de las operaciones de login por IPC.
-export type AuthResult =
-  | { ok: true; account: Account }
-  | { ok: false; error: string; cancelled?: boolean }
+export type AuthResult = { ok: true; account: Account } | { ok: false; error: string; cancelled?: boolean }
 
 // Datos del device code flow que main envía al renderer mientras espera.
 export interface DeviceCodeInfo {

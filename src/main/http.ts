@@ -50,7 +50,6 @@ export function abortError(): Error {
 
 export const isAbortError = (e: unknown): boolean => e instanceof Error && e.name === 'AbortError'
 
-
 // `net.request` de Electron no trae timeout: una conexión que se queda colgada (wifi que
 // pierde paquetes, POP saturado que acepta y no responde) dejaba el launch esperando para
 // siempre. Es de inactividad y no total: un jar de 40 MB en una conexión lenta tarda, pero
@@ -134,7 +133,9 @@ function requestOnce(url: string, init: HttpInit = {}): Promise<HttpResponse> {
     const arm = (): void => {
       clearTimeout(timer)
       timer = setTimeout(() => {
-        finish(() => reject(describe(url, new Error(`net::ERR_TIMED_OUT (${tr('red.sin_respuesta', { s: idleMs / 1000 })})`))))
+        finish(() =>
+          reject(describe(url, new Error(`net::ERR_TIMED_OUT (${tr('red.sin_respuesta', { s: idleMs / 1000 })})`)))
+        )
         req.abort()
       }, idleMs)
     }
@@ -193,9 +194,7 @@ function requestOnce(url: string, init: HttpInit = {}): Promise<HttpResponse> {
           norm[k.toLowerCase()] = Array.isArray(v) ? v.join(', ') : String(v)
         }
         const status = res.statusCode
-        finish(() =>
-          resolve({ status, ok: status >= 200 && status < 300, headers: norm, body: Buffer.concat(chunks) })
-        )
+        finish(() => resolve({ status, ok: status >= 200 && status < 300, headers: norm, body: Buffer.concat(chunks) }))
       })
       res.on('error', (e: Error) => finish(() => reject(describe(url, e))))
     })
