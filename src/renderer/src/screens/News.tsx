@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { NewsItem } from '../../../shared/news'
 
-type LoadState =
-  | { status: 'loading' }
-  | { status: 'error'; error: string }
-  | { status: 'ok'; items: NewsItem[] }
+type LoadState = { status: 'loading' } | { status: 'error'; error: string } | { status: 'ok'; items: NewsItem[] }
 
 export default function News(): JSX.Element {
   const [state, setState] = useState<LoadState>({ status: 'loading' })
@@ -52,12 +49,8 @@ export default function News(): JSX.Element {
               className="mc-panel group border-l-[6px] !border-l-gold-deep py-3 pl-4 pr-4 transition-colors hover:!border-l-gold hover:bg-stone2"
             >
               <div className="mb-1 flex items-center justify-between gap-3">
-                <h3 className="mc-text-sm text-lg font-semibold uppercase tracking-wide text-gold-light">
-                  {it.title}
-                </h3>
-                <span className="shrink-0 text-xs uppercase tracking-wider text-muted">
-                  {it.tag ?? it.date ?? ''}
-                </span>
+                <h3 className="mc-text-sm text-lg font-semibold uppercase tracking-wide text-gold-light">{it.title}</h3>
+                <span className="shrink-0 text-xs uppercase tracking-wider text-muted">{it.tag ?? it.date ?? ''}</span>
               </div>
               <p className="text-sm text-muted">{it.body}</p>
               {it.url && (

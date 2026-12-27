@@ -51,8 +51,7 @@ function readDistro(): { id: string; like: string } {
 // Comando de instalación de libfuse2 según la familia de la distro.
 function installCmdFor(id: string, like: string): string {
   const family = `${id} ${like}`
-  if (/debian|ubuntu|mint|pop|elementary/.test(family))
-    return 'apt-get update && apt-get install -y libfuse2'
+  if (/debian|ubuntu|mint|pop|elementary/.test(family)) return 'apt-get update && apt-get install -y libfuse2'
   if (/fedora|rhel|centos|rocky|almalinux/.test(family)) return 'dnf install -y fuse-libs'
   if (/arch|manjaro|endeavour/.test(family)) return 'pacman -S --noconfirm fuse2'
   if (/suse|opensuse/.test(family)) return 'zypper install -y libfuse2'

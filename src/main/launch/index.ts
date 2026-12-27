@@ -48,10 +48,7 @@ async function prepare(onProgress: OnProgress): Promise<Prepared> {
 }
 
 /** Prepara todo y lanza el juego. Resuelve cuando el proceso arranca. */
-export async function launch(
-  onProgress: OnProgress,
-  onStatus: (s: LaunchStatus) => void
-): Promise<void> {
+export async function launch(onProgress: OnProgress, onStatus: (s: LaunchStatus) => void): Promise<void> {
   const account = loadAccount()
   if (!account) throw new Error('No hay sesión iniciada.')
 
@@ -100,8 +97,7 @@ export async function launch(
   // con java.exe pondría SW_HIDE en el arranque y LWJGL2 crea la ventana del juego OCULTA
   // (el proceso corre pero no se ve Minecraft). stdout/stderr van a un archivo por descriptor
   // (no pipe del padre) y `detached` + `unref` hacen el juego independiente del launcher.
-  const exe =
-    process.platform === 'win32' ? java.path.replace(/java\.exe$/i, 'javaw.exe') : java.path
+  const exe = process.platform === 'win32' ? java.path.replace(/java\.exe$/i, 'javaw.exe') : java.path
   const logFd = openSync(join(gameDir, 'launcher-game.log'), 'w')
   const child = spawn(exe, args, {
     cwd: gameDir,

@@ -1,13 +1,6 @@
 // Tipos del lanzador de Minecraft/Forge.
 
-export type LaunchPhase =
-  | 'version'
-  | 'libraries'
-  | 'natives'
-  | 'assets'
-  | 'client'
-  | 'launching'
-  | 'running'
+export type LaunchPhase = 'version' | 'libraries' | 'natives' | 'assets' | 'client' | 'launching' | 'running'
 
 export interface LaunchProgress {
   phase: LaunchPhase

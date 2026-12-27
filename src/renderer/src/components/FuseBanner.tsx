@@ -41,12 +41,10 @@ export default function FuseBanner(): JSX.Element | null {
       <div className="mx-auto flex max-w-3xl flex-col gap-2">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="mc-text-sm text-sm font-bold uppercase tracking-wide text-gold">
-              Falta libfuse2
-            </p>
+            <p className="mc-text-sm text-sm font-bold uppercase tracking-wide text-gold">Falta libfuse2</p>
             <p className="mt-0.5 text-xs text-muted">
-              Tu sistema no tiene libfuse2. Sin ella el launcher puede no abrir con doble-click.
-              Instálala para que funcione y se actualice bien.
+              Tu sistema no tiene libfuse2. Sin ella el launcher puede no abrir con doble-click. Instálala para que
+              funcione y se actualice bien.
             </p>
           </div>
           <button
@@ -59,9 +57,7 @@ export default function FuseBanner(): JSX.Element | null {
 
         {cmd && (
           <div className="flex items-center gap-2">
-            <code className="flex-1 overflow-x-auto rounded bg-black/40 px-2 py-1 text-xs text-text">
-              {cmd}
-            </code>
+            <code className="flex-1 overflow-x-auto rounded bg-black/40 px-2 py-1 text-xs text-text">{cmd}</code>
             <button
               onClick={copy}
               className="shrink-0 rounded border border-gold/40 px-2 py-1 text-xs uppercase tracking-wider text-gold hover:bg-gold/10"

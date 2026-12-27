@@ -6,7 +6,5 @@ import { pingServer } from './ping'
 export { pingServer } from './ping'
 
 export function registerStatus(): void {
-  ipcMain.handle('status:ping', (): Promise<ServerStatus> =>
-    pingServer(CONFIG.serverHost, CONFIG.serverPort)
-  )
+  ipcMain.handle('status:ping', (): Promise<ServerStatus> => pingServer(CONFIG.serverHost, CONFIG.serverPort))
 }

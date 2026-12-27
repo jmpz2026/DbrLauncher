@@ -5,5 +5,4 @@ import { join } from 'path'
 export const getRuntimeDir = (): string => join(app.getPath('userData'), 'runtime', 'jre8')
 
 /** Marcador JSON con la ruta y versión del JRE instalado (para no re-descargar). */
-export const getRuntimeInfoFile = (): string =>
-  join(app.getPath('userData'), 'runtime', 'jre8.json')
+export const getRuntimeInfoFile = (): string => join(app.getPath('userData'), 'runtime', 'jre8.json')

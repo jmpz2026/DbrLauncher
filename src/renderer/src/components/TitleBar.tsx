@@ -10,14 +10,8 @@ export default function TitleBar(): JSX.Element {
     <header className="drag flex h-14 items-center justify-between border-b-2 border-black bg-stone/80 px-4">
       {/* Marca — logo Resurrection + RESURRECTION en grande */}
       <div className="flex items-center gap-2.5">
-        <img
-          src={logo}
-          alt="Resurrection"
-          className="h-11 w-11 shrink-0 object-contain [image-rendering:auto]"
-        />
-        <div className="mc-text text-2xl font-bold uppercase tracking-[0.14em] text-gold">
-          Resurrection
-        </div>
+        <img src={logo} alt="Resurrection" className="h-11 w-11 shrink-0 object-contain [image-rendering:auto]" />
+        <div className="mc-text text-2xl font-bold uppercase tracking-[0.14em] text-gold">Resurrection</div>
       </div>
 
       <div className="no-drag flex items-center gap-3">
@@ -25,9 +19,7 @@ export default function TitleBar(): JSX.Element {
           <div className="mc-inset flex items-center gap-2 px-3 py-1.5">
             <span className={`h-2 w-2 ${isPremium ? 'bg-gold' : 'bg-muted'}`} />
             <span className="text-xs text-text mc-text-sm">{account.username}</span>
-            <span className="text-[9px] uppercase tracking-wider text-gold-deep">
-              {account.type}
-            </span>
+            <span className="text-[9px] uppercase tracking-wider text-gold-deep">{account.type}</span>
           </div>
         )}
         {account && (

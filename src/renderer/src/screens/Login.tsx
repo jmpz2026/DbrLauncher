@@ -36,12 +36,8 @@ export default function Login(): JSX.Element {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-7 px-8">
       <div className="text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.34em] text-gold-deep mc-text-sm">
-          Elige cómo entrar
-        </p>
-        <h1 className="mc-text mt-2 text-4xl font-bold uppercase tracking-tight text-gold">
-          Iniciar sesión
-        </h1>
+        <p className="text-xs font-semibold uppercase tracking-[0.34em] text-gold-deep mc-text-sm">Elige cómo entrar</p>
+        <h1 className="mc-text mt-2 text-4xl font-bold uppercase tracking-tight text-gold">Iniciar sesión</h1>
       </div>
 
       <div className="grid w-full max-w-3xl grid-cols-2 gap-5">
@@ -75,9 +71,7 @@ export default function Login(): JSX.Element {
         <section className="mc-panel flex flex-col gap-4 p-6">
           <div className="flex items-center gap-2">
             <span className="h-4 w-2 bg-gold" />
-            <h2 className="mc-text-sm text-lg font-bold uppercase tracking-wide text-gold">
-              Premium
-            </h2>
+            <h2 className="mc-text-sm text-lg font-bold uppercase tracking-wide text-gold">Premium</h2>
           </div>
 
           {!device ? (
@@ -97,13 +91,10 @@ export default function Login(): JSX.Element {
           ) : (
             <div className="flex flex-col gap-3">
               <p className="text-xs leading-relaxed text-muted">
-                Abre <span className="text-gold-light">{device.verificationUri}</span> e introduce
-                este código:
+                Abre <span className="text-gold-light">{device.verificationUri}</span> e introduce este código:
               </p>
               <div className="mc-inset grid place-items-center py-3">
-                <span className="mc-text text-3xl font-bold tracking-[0.3em] text-gold">
-                  {device.userCode}
-                </span>
+                <span className="mc-text text-3xl font-bold tracking-[0.3em] text-gold">{device.userCode}</span>
               </div>
               <p className="text-xs uppercase tracking-wider text-muted">
                 Esperando autorización<span className="animate-blink">…</span>
@@ -113,11 +104,7 @@ export default function Login(): JSX.Element {
         </section>
       </div>
 
-      {error && (
-        <div className="mc-panel !border-red-600 max-w-3xl px-4 py-2 text-xs text-red-300">
-          {error}
-        </div>
-      )}
+      {error && <div className="mc-panel !border-red-600 max-w-3xl px-4 py-2 text-xs text-red-300">{error}</div>}
     </div>
   )
 }

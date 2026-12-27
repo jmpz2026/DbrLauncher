@@ -15,13 +15,7 @@ export default function Home(): JSX.Element {
   }, [ping])
 
   const busy = syncing || launching || gameRunning
-  const label = gameRunning
-    ? 'Jugando…'
-    : launching
-      ? 'Preparando…'
-      : syncing
-        ? 'Sincronizando…'
-        : 'Jugar'
+  const label = gameRunning ? 'Jugando…' : launching ? 'Preparando…' : syncing ? 'Sincronizando…' : 'Jugar'
 
   return (
     <div className="relative h-full">
@@ -42,13 +36,7 @@ export default function Home(): JSX.Element {
             disabled={busy}
             className="mc-btn-gold flex items-center gap-3 px-16 py-5 text-2xl font-bold uppercase tracking-[0.18em] disabled:opacity-70"
           >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 12 12"
-              shapeRendering="crispEdges"
-              fill="currentColor"
-            >
+            <svg width="18" height="18" viewBox="0 0 12 12" shapeRendering="crispEdges" fill="currentColor">
               <path d="M2 1h2v10H2zM4 2h2v8H4zM6 3h2v6H6zM8 4h2v4H8z" />
             </svg>
             {label}
@@ -75,9 +63,7 @@ function StatusArea({ ram }: { ram: number }): JSX.Element {
   const error = launchError || syncError
   if (error) {
     return (
-      <div className="mc-panel !border-red-600 mt-1 max-w-lg px-4 py-2 text-center text-xs text-red-300">
-        {error}
-      </div>
+      <div className="mc-panel !border-red-600 mt-1 max-w-lg px-4 py-2 text-center text-xs text-red-300">{error}</div>
     )
   }
 
@@ -126,10 +112,7 @@ function LaunchBar(): JSX.Element {
   return (
     <div className="mt-1 w-full max-w-md">
       <div className="mc-inset h-5 w-full overflow-hidden p-[2px]">
-        <div
-          className="h-full bg-gold transition-[width] duration-150"
-          style={{ width: hasPct ? `${pct}%` : '20%' }}
-        />
+        <div className="h-full bg-gold transition-[width] duration-150" style={{ width: hasPct ? `${pct}%` : '20%' }} />
       </div>
       <p className="mt-2 truncate text-center text-xs uppercase tracking-wider text-muted mc-text-sm">
         {label}

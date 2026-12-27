@@ -20,9 +20,7 @@ function findEocd(buf: Buffer): number {
 
 /** Mismo criterio que `tar --exclude`: patrón con '/' final = prefijo; si no, ruta exacta. */
 function isExcluded(name: string, exclude: string[]): boolean {
-  return exclude.some((e) =>
-    e.endsWith('/') ? name.startsWith(e) : name === e || name.startsWith(`${e}/`)
-  )
+  return exclude.some((e) => (e.endsWith('/') ? name.startsWith(e) : name === e || name.startsWith(`${e}/`)))
 }
 
 /** Ruta segura dentro de destDir (evita path traversal con nombres tipo `../`). */

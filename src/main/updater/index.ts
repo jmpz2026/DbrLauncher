@@ -19,9 +19,7 @@ export function registerUpdater(getWindow: () => BrowserWindow | null): void {
   autoUpdater.on('checking-for-update', () => send({ state: 'checking' }))
   autoUpdater.on('update-available', (info) => send({ state: 'available', version: info.version }))
   autoUpdater.on('update-not-available', () => send({ state: 'none' }))
-  autoUpdater.on('download-progress', (p) =>
-    send({ state: 'downloading', percent: Math.round(p.percent) })
-  )
+  autoUpdater.on('download-progress', (p) => send({ state: 'downloading', percent: Math.round(p.percent) }))
   autoUpdater.on('update-downloaded', (info) => {
     send({ state: 'ready', version: info.version })
     // Opción B (forzado): instala y reinicia solo → el jugador siempre entra con la última

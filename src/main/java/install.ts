@@ -8,11 +8,7 @@ import { extractZip } from './zip'
 type OnProgress = (p: JavaProgress) => void
 
 /** Descarga el archivo del JRE con progreso por bytes. */
-export async function downloadArchive(
-  pl: JrePlatform,
-  destFile: string,
-  onProgress: OnProgress
-): Promise<void> {
+export async function downloadArchive(pl: JrePlatform, destFile: string, onProgress: OnProgress): Promise<void> {
   const res = await fetch(adoptiumUrl(pl), { redirect: 'follow' })
   if (!res.ok || !res.body) throw new Error(`Descarga de Java falló (${res.status}).`)
   const total = Number(res.headers.get('content-length') ?? 0)
@@ -37,11 +33,7 @@ export async function downloadArchive(
  *   para NO depender del `tar.exe` del SO, ausente en Windows anteriores a 10 build 1803.
  * `exclude` acepta patrones tipo manifest ('META-INF/') que se omiten de la extracción.
  */
-export function extractArchive(
-  archiveFile: string,
-  destDir: string,
-  exclude: string[] = []
-): Promise<void> {
+export function extractArchive(archiveFile: string, destDir: string, exclude: string[] = []): Promise<void> {
   mkdirSync(destDir, { recursive: true })
   const lower = archiveFile.toLowerCase()
   if (lower.endsWith('.tar.gz') || lower.endsWith('.tgz')) {
@@ -59,9 +51,7 @@ function extractTarGz(archiveFile: string, destDir: string, exclude: string[]): 
     let err = ''
     p.stderr.on('data', (d) => (err += d))
     p.on('error', (e) => reject(new Error(`No se pudo ejecutar tar: ${e.message}`)))
-    p.on('close', (code) =>
-      code === 0 ? resolve() : reject(new Error(`Fallo al extraer (tar ${code}): ${err}`))
-    )
+    p.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`Fallo al extraer (tar ${code}): ${err}`))))
   })
 }
 

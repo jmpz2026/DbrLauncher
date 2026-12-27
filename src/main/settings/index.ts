@@ -36,7 +36,5 @@ export function saveSettings(patch: Partial<LauncherSettings>): LauncherSettings
 
 export function registerSettings(): void {
   ipcMain.handle('settings:get', (): LauncherSettings => loadSettings())
-  ipcMain.handle('settings:set', (_e, patch: Partial<LauncherSettings>): LauncherSettings =>
-    saveSettings(patch)
-  )
+  ipcMain.handle('settings:set', (_e, patch: Partial<LauncherSettings>): LauncherSettings => saveSettings(patch))
 }

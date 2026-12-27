@@ -21,11 +21,7 @@ async function resolveTarget(host: string, port: number): Promise<{ host: string
 }
 
 /** Hace Server List Ping a un servidor de Minecraft 1.7+. Nunca rechaza: devuelve online:false. */
-export async function pingServer(
-  host: string,
-  port: number,
-  timeoutMs = 5000
-): Promise<ServerStatus> {
+export async function pingServer(host: string, port: number, timeoutMs = 5000): Promise<ServerStatus> {
   const target = await resolveTarget(host, port)
   return new Promise((resolve) => {
     const socket = net.connect(target.port, target.host)

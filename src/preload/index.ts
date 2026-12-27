@@ -18,8 +18,7 @@ const api = {
 
   auth: {
     get: (): Promise<Account | null> => ipcRenderer.invoke('auth:get'),
-    loginPirata: (username: string): Promise<AuthResult> =>
-      ipcRenderer.invoke('auth:login-pirata', username),
+    loginPirata: (username: string): Promise<AuthResult> => ipcRenderer.invoke('auth:login-pirata', username),
     loginPremium: (): Promise<AuthResult> => ipcRenderer.invoke('auth:login-premium'),
     logout: (): Promise<void> => ipcRenderer.invoke('auth:logout'),
     // Suscripción al device code durante el login premium. Devuelve una función para desuscribir.
@@ -66,8 +65,7 @@ const api = {
 
   settings: {
     get: (): Promise<LauncherSettings> => ipcRenderer.invoke('settings:get'),
-    set: (patch: Partial<LauncherSettings>): Promise<LauncherSettings> =>
-      ipcRenderer.invoke('settings:set', patch)
+    set: (patch: Partial<LauncherSettings>): Promise<LauncherSettings> => ipcRenderer.invoke('settings:set', patch)
   },
 
   status: {
