@@ -189,7 +189,7 @@ export const useStore = create<State>((set, get) => ({
     } catch {
       /* se queda con el del sistema */
     }
-    let account: Account | null = null
+    let account: Account | null
     try {
       account = (await window.dbr?.auth?.get?.()) ?? null
     } catch {

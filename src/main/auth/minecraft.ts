@@ -23,6 +23,12 @@ interface XboxAuth {
   uhs: string // userhash
 }
 
+/** Lo que se usa de la respuesta de Xbox Live y de XSTS. */
+interface XboxToken {
+  Token: string
+  DisplayClaims: { xui: { uhs: string }[] }
+}
+
 async function xblAuthenticate(msAccessToken: string, rpsPrefix: string): Promise<XboxAuth> {
   let res = await xblRequest(msAccessToken, rpsPrefix)
   // El prefijo del ticket depende de quién emitió el token (t= login.live.com, d= Azure v2).
@@ -31,7 +37,7 @@ async function xblAuthenticate(msAccessToken: string, rpsPrefix: string): Promis
     res = await xblRequest(msAccessToken, rpsPrefix === 't=' ? 'd=' : 't=')
   }
   if (!res.ok) throw new AuthError(tr('err.xbox'), 'other')
-  const data = readJson<any>(res, 'user.auth.xboxlive.com')
+  const data = readJson<XboxToken>(res, 'user.auth.xboxlive.com')
   return { token: data.Token, uhs: data.DisplayClaims.xui[0].uhs }
 }
 
@@ -62,7 +68,7 @@ async function xstsAuthorize(xblToken: string): Promise<XboxAuth> {
     })
   })
   if (res.status === 401) {
-    const err = readJsonOr<any>(res, {})
+    const err = readJsonOr<{ XErr?: number }>(res, {})
     // Errores comunes de XSTS.
     switch (String(err.XErr)) {
       case '2148916233':
@@ -79,7 +85,7 @@ async function xstsAuthorize(xblToken: string): Promise<XboxAuth> {
     }
   }
   if (!res.ok) throw new AuthError(tr('err.xsts'), 'other')
-  const data = readJson<any>(res, 'xsts.auth.xboxlive.com')
+  const data = readJson<XboxToken>(res, 'xsts.auth.xboxlive.com')
   return { token: data.Token, uhs: data.DisplayClaims.xui[0].uhs }
 }
 
@@ -90,7 +96,7 @@ async function loginWithXbox(uhs: string, xstsToken: string): Promise<{ token: s
     body: JSON.stringify({ identityToken: `XBL3.0 x=${uhs};${xstsToken}` })
   })
   if (!res.ok) throw new AuthError(tr('err.mc_login'), 'other')
-  const data = readJson<any>(res, 'api.minecraftservices.com/authentication')
+  const data = readJson<{ access_token: string; expires_in?: number }>(res, 'api.minecraftservices.com/authentication')
   // expires_in viene en segundos (86400 hoy); si falta se asume 1 h para no dar por bueno un token viejo.
   const ttl = Number(data.expires_in) > 0 ? Number(data.expires_in) : 3600
   return { token: String(data.access_token), expiresAt: Date.now() + ttl * 1000 }
@@ -111,7 +117,7 @@ async function getProfile(mcAccessToken: string): Promise<Omit<McProfile, 'acces
     throw new AuthError(tr('err.mc_sin_juego'), 'other')
   }
   if (!res.ok) throw new AuthError(tr('err.mc_perfil'), 'other')
-  const data = readJson<any>(res, 'api.minecraftservices.com/minecraft/profile')
+  const data = readJson<{ id: string; name: string }>(res, 'api.minecraftservices.com/minecraft/profile')
   const raw = String(data.id) // sin guiones
   const uuid = `${raw.slice(0, 8)}-${raw.slice(8, 12)}-${raw.slice(12, 16)}-${raw.slice(16, 20)}-${raw.slice(20)}`
   return { uuid, name: String(data.name) }
