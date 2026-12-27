@@ -1,6 +1,12 @@
 // Cadena Xbox Live → XSTS → Minecraft services → perfil.
 // A partir del access token de Microsoft obtiene el perfil de Minecraft (uuid + nombre).
 
+/** Lo que se usa de la respuesta de Xbox Live y de XSTS. */
+interface XboxToken {
+  Token: string
+  DisplayClaims: { xui: { uhs: string }[] }
+}
+
 interface XboxAuth {
   token: string
   uhs: string // userhash
@@ -21,7 +27,7 @@ async function xblAuthenticate(msAccessToken: string): Promise<XboxAuth> {
     })
   })
   if (!res.ok) throw new Error('Fallo al autenticar con Xbox Live.')
-  const data = (await res.json()) as any
+  const data = (await res.json()) as XboxToken
   return { token: data.Token, uhs: data.DisplayClaims.xui[0].uhs }
 }
 
@@ -36,7 +42,7 @@ async function xstsAuthorize(xblToken: string): Promise<XboxAuth> {
     })
   })
   if (res.status === 401) {
-    const err = (await res.json().catch(() => ({}))) as any
+    const err = (await res.json().catch(() => ({}))) as { XErr?: number }
     // Errores comunes de XSTS.
     switch (String(err.XErr)) {
       case '2148916233':
@@ -53,7 +59,7 @@ async function xstsAuthorize(xblToken: string): Promise<XboxAuth> {
     }
   }
   if (!res.ok) throw new Error('Fallo de autorización XSTS con Xbox Live.')
-  const data = (await res.json()) as any
+  const data = (await res.json()) as XboxToken
   return { token: data.Token, uhs: data.DisplayClaims.xui[0].uhs }
 }
 
@@ -64,7 +70,7 @@ async function loginWithXbox(uhs: string, xstsToken: string): Promise<string> {
     body: JSON.stringify({ identityToken: `XBL3.0 x=${uhs};${xstsToken}` })
   })
   if (!res.ok) throw new Error('Fallo al iniciar sesión en los servicios de Minecraft.')
-  const data = (await res.json()) as any
+  const data = (await res.json()) as { access_token: string }
   return data.access_token as string
 }
 
@@ -82,7 +88,7 @@ async function getProfile(mcAccessToken: string): Promise<Omit<McProfile, 'acces
     throw new Error('Esta cuenta Microsoft no posee Minecraft: Java Edition.')
   }
   if (!res.ok) throw new Error('No se pudo obtener el perfil de Minecraft.')
-  const data = (await res.json()) as any
+  const data = (await res.json()) as { id: string; name: string }
   const raw = String(data.id) // sin guiones
   const uuid = `${raw.slice(0, 8)}-${raw.slice(8, 12)}-${raw.slice(12, 16)}-${raw.slice(16, 20)}-${raw.slice(20)}`
   return { uuid, name: String(data.name) }

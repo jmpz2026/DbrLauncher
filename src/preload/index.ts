@@ -103,6 +103,8 @@ if (process.contextIsolated) {
     console.error(error)
   }
 } else {
+  // tsconfig.node no ve index.d.ts y tsconfig.web sí: con @ts-expect-error fallaría uno de los dos.
+  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-ignore (definido en index.d.ts)
   window.dbr = api
 }

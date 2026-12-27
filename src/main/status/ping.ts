@@ -49,7 +49,7 @@ export async function pingServer(
     })
     socket.on('data', (chunk) => {
       buf = Buffer.concat([buf, chunk])
-      let parsed: RawStatus | null = null
+      let parsed: RawStatus | null
       try {
         parsed = tryParseStatus(buf) as RawStatus | null
       } catch {

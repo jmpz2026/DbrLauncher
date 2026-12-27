@@ -75,7 +75,7 @@ export const useStore = create<State>((set, get) => ({
   account: null,
   setAccount: (account) => set({ account }),
   hydrate: async () => {
-    let account: Account | null = null
+    let account: Account | null
     try {
       account = (await window.dbr?.auth?.get?.()) ?? null
     } catch {
