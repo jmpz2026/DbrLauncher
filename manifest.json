@@ -433,10 +433,10 @@
       "url": "https://github.com/makamys/CoreTweaks/releases/download/0.3.3.2/CoreTweaks-1.7.10-0.3.3.2.jar"
     },
     {
-      "path": "mods/CustomNPC-Plus-6.13.0.jar",
-      "sha1": "b3f57ce5511a2cf5460ed959168a0fd15deb7ece",
-      "size": 25132797,
-      "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/mods/CustomNPC-Plus-6.13.0.jar"
+      "path": "mods/CustomNPC-Plus-6.19.0.jar",
+      "sha1": "cdc3c4681d19a9ac00f6f1e826495a7bb62317c8",
+      "size": 25134309,
+      "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/mods/CustomNPC-Plus-6.19.0.jar"
     },
     {
       "path": "mods/DbrFrutas.jar",
@@ -445,10 +445,10 @@
       "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/mods/DbrFrutas.jar"
     },
     {
-      "path": "mods/DbrServerPack-6.18.0.jar",
-      "sha1": "34b77abfaf21f12c7cc645b3a862c83b8440a70a",
-      "size": 70490103,
-      "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/mods/DbrServerPack-6.18.0.jar"
+      "path": "mods/DbrServerPack-6.20.0.jar",
+      "sha1": "aa01445d9455a5328e8328825ac7fed9ab6c9d69",
+      "size": 70576220,
+      "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/mods/DbrServerPack-6.20.0.jar"
     },
     {
       "path": "mods/dbsparking-1.0.jar",
