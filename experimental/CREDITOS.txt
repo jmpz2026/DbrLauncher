@@ -69,3 +69,20 @@ Incluye SDL 2.30.0 compilado dentro de sus bibliotecas nativas:
 Incluye gdx-jnigen-loader 2.2.0 (com.badlogicgames.gdx, sin modificar),
   de libGDX, Apache License 2.0 (LICENCIAS/Apache-2.0.txt).
   Codigo fuente: https://github.com/libgdx/gdx-jnigen/tree/2.2.0
+
+-----------------------------------------------------------------------------
+6. DbrAnimaciones 1.0.0  (DbrAnimaciones-1.0.0.jar)
+-----------------------------------------------------------------------------
+Animaciones del cuerpo de DragonMine Z, sin modificar, empaquetadas para
+Forge 1.7.10.
+Autores de las animaciones: DragonMine Z. Yuseix, ezShokkoh y Bruno
+  (desarrolladores); Bati2ra, KyoSleep, JotaJoestar (modelador y animador),
+  Toji71_, ZoneMC y Darkeryr (colaboradores). Copyright
+  (C) DragonMine Z 2025 (LICENSE) y "2026, DragonMine Z." (proyecto).
+Paquete para 1.7.10: Copyright (C) 2027 Machitos.
+Licencia: GNU GPL v3 o posterior (LICENCIAS/GPL-3.0.txt).
+Codigo fuente de esta version exacta:
+  https://github.com/jmpz2026/DbrAnimaciones/tree/v1.0.0
+Proyecto original:
+  https://github.com/DragonMineZ/dragonminez/tree/a49f3856a7b2541e939ac814f1fae9267b95f298
+DragonMine Z no participa en este servidor ni lo respalda.

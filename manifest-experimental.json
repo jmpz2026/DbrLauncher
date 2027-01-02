@@ -439,16 +439,22 @@
       "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/experimental/mods/CustomNPC-Plus-6.19.0.jar"
     },
     {
+      "path": "mods/DbrAnimaciones-1.0.0.jar",
+      "sha1": "7d08498628cdf3b63e7cf9913d02cb2ee89e21de",
+      "size": 44845,
+      "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/experimental/mods/DbrAnimaciones-1.0.0.jar"
+    },
+    {
       "path": "mods/DbrFrutas.jar",
       "sha1": "1c55f9737cf2a72fe64fa9863010c4717314943e",
       "size": 31319,
       "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/experimental/mods/DbrFrutas.jar"
     },
     {
-      "path": "mods/DbrServerPack-6.21.0.jar",
-      "sha1": "6f32c1fa85459047ff878f04ab28e6b7255c602d",
-      "size": 70626364,
-      "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/experimental/mods/DbrServerPack-6.21.0.jar"
+      "path": "mods/DbrServerPack-6.22.0.jar",
+      "sha1": "62d86d9db075aafb685a5ac931736316cd15130f",
+      "size": 70638442,
+      "url": "https://raw.githubusercontent.com/jmpz2026/DbrLauncher/assets/experimental/mods/DbrServerPack-6.22.0.jar"
     },
     {
       "path": "mods/dbsparking-1.0.jar",
